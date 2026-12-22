@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#e5173f">
+  <meta name="description" content="فهرست علاقه‌مندی‌های شما در فروشگاه لادینو؛ محصولات ذخیره‌شده را ببینید و با یک کلیک به سبد خرید اضافه کنید.">
+  <title>علاقه‌مندی‌ها | لادینو</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Vazirmatn:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="wishlist">
+
+  <div class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="مسیر صفحه"><a href="index.html">خانه</a><span class="sep">/</span><span>علاقه‌مندی‌ها</span></nav>
+      <h1 class="page-title display">علاقه‌مندی‌های من</h1>
+      <p class="page-sub">محصولاتی که قلب زدید، اینجا همیشه در دسترس‌اند</p>
+    </div>
+  </div>
+
+  <main class="container section">
+    <div class="wish-head">
+      <div class="result-count" id="wishCount">۰ کالا</div>
+      <div style="display:flex;gap:.6rem;flex-wrap:wrap">
+        <button class="btn btn-outline btn-sm" id="wishClear" type="button">خالی کردن فهرست</button>
+        <a class="btn btn-red btn-sm" href="shop.html">ادامهٔ خرید</a>
+      </div>
+    </div>
+    <div class="p-grid" id="wishGrid"></div>
+    <div class="empty" id="wishEmpty" style="display:none">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.4 4.2 13a4.7 4.7 0 0 1 6.6-6.7l1.2 1.2 1.2-1.2a4.7 4.7 0 0 1 6.6 6.7L12 20.4Z"/></svg>
+      <h3>هنوز محصولی به علاقه‌مندی‌ها اضافه نکرده‌اید</h3>
+      <p>روی دکمهٔ قلب کنار هر محصول کلیک کنید تا آن را برای بعد ذخیره کنیم.</p>
+      <a class="btn btn-red" href="shop.html?sale=1">مشاهدهٔ شگفت‌انگیزها</a>
+    </div>
+  </main>
+
+  <script src="main.js"></script>
+</body>
+</html>

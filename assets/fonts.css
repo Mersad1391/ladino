@@ -1,0 +1,23 @@
+/* فونت وزیرمتن (Vazirmatn) — مجوز SIL Open Font License
+   فایل‌های WOFF2 متغیر از طریق CDN بارگذاری می‌شوند و می‌توانید آن‌ها را
+   در پوشهٔ همین محل (assets/fonts/) ذخیره و مسیر را محلی کنید. */
+
+@font-face {
+  font-family: 'Vazirmatn Fa';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: local('Vazirmatn'),
+       url('https://cdn.jsdelivr.net/fontsource/fonts/vazirmatn:vf@5.3.0/arabic-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200E, U+0640;
+}
+
+@font-face {
+  font-family: 'Vazirmatn Fa';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: local('Vazirmatn'),
+       url('https://cdn.jsdelivr.net/fontsource/fonts/vazirmatn:vf@5.3.0/latin-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+2000-206F, U+20AC, U+2122, U+FEFF, U+FFFD;
+}

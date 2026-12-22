@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#e5173f">
+  <meta name="description" content="پیگیری وضعیت سفارش و مرسوله در فروشگاه لادینو با وارد کردن شمارهٔ سفارش یا کد رهگیری.">
+  <title>پیگیری سفارش | لادینو</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Vazirmatn:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="track">
+
+  <div class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="مسیر صفحه"><a href="index.html">خانه</a><span class="sep">/</span><span>پیگیری سفارش</span></nav>
+      <h1 class="page-title display">پیگیری سفارش</h1>
+      <p class="page-sub">وضعیت مرسولهٔ خود را در هر لحظه ببینید</p>
+    </div>
+  </div>
+
+  <main class="container info-page">
+    <div class="info-layout">
+      <aside class="info-nav" aria-label="ناوبری اطلاعات">
+        <h3>خدمات سفارش</h3>
+        <a href="track.html" class="active">پیگیری سفارش</a>
+        <a href="shipping.html">ارسال و تحویل</a>
+        <a href="returns.html">بازگرداندن کالا</a>
+        <a href="faq.html">پرسش‌های متداول</a>
+        <a href="support.html">پشتیبانی</a>
+      </aside>
+      <div class="info-panel">
+        <span class="eyebrow">استعلام وضعیت</span>
+        <h2 class="display">شمارهٔ سفارش خود را وارد کنید</h2>
+        <p>شمارهٔ سفارش (مثلاً LDN-۱۴۰۴۲۳) را از پیامک تأیید یا ایمیل خود بردارید و در فیلد زیر وارد نمایید.</p>
+        <form data-simple-form data-success="درخواست استعلام ثبت شد؛ وضعیت سفارش با پیامک ارسال می‌شود ✦" style="margin-top:1.2rem;max-width:520px">
+          <div class="field">
+            <label for="trackCode">شمارهٔ سفارش یا کد رهگیری</label>
+            <input id="trackCode" name="code" type="text" required placeholder="LDN-۱۲۳۴۵" dir="ltr">
+            <span class="field-error"></span>
+          </div>
+          <div class="field">
+            <label for="trackPhone">شمارهٔ موبایل ثبت‌شده در سفارش</label>
+            <input id="trackPhone" name="phone" type="tel" required placeholder="۰۹۱۲۳۴۵۶۷۸۹" dir="ltr">
+            <span class="field-error"></span>
+          </div>
+          <button class="btn btn-red" type="submit">استعلام وضعیت</button>
+        </form>
+
+        <h3>مراحل طی‌شده توسط هر سفارش</h3>
+        <ol>
+          <li><strong>ثبت سفارش:</strong> سفارش شما در سیستم لادینو ثبت و تأیید می‌شود.</li>
+          <li><strong>آماده‌سازی و بسته‌بندی:</strong> کنترل کیفیت نهایی و بسته‌بندی ایمن انجام می‌شود.</li>
+          <li><strong>تحویل به ارسال:</strong> کد رهگیری برای شما پیامک می‌شود.</li>
+          <li><strong>در مسیر تحویل:</strong> مرسوله به شهر مقصد ارسال می‌شود.</li>
+          <li><strong>تحویل‌شده:</strong> بسته به دست شما رسیده است.</li>
+        </ol>
+        <div class="note-box">سفارش خود را پیدا نمی‌کنید؟ با <a href="support.html" style="color:var(--red);font-weight:700">پشتیبانی</a> تماس بگیرید تا بررسی کنیم.</div>
+      </div>
+    </div>
+  </main>
+
+  <script src="main.js"></script>
+</body>
+</html>

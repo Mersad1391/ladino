@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#e5173f">
+  <meta name="description" content="ثبت‌نام در فروشگاه لادینو و ایجاد حساب کاربری برای خرید آسان و پیگیری سفارشات.">
+  <title>ثبت‌نام | لادینو</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Vazirmatn:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="register">
+
+  <div class="auth-wrap">
+    <div class="auth-card reveal" style="max-width:520px">
+      <div class="auth-logo"><a href="index.html" aria-label="لادینو"><img src="assets/logo.svg" alt="" width="52" height="52"></a></div>
+      <span class="eyebrow" style="justify-content:center">عضویت رایگان</span>
+      <h1 class="display">ثبت‌نام در لادینو</h1>
+      <p class="auth-sub">یک حساب بسازید و از مزایای عضویت بهره‌مند شوید.</p>
+
+      <form id="registerForm" novalidate>
+        <div class="field">
+          <label for="regName">نام و نام خانوادگی</label>
+          <input id="regName" name="name" type="text" placeholder="مثلاً سارا کریمی" autocomplete="name" required>
+          <span class="field-error" aria-live="polite"></span>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="regEmail">ایمیل</label>
+            <input id="regEmail" name="email" type="email" placeholder="name@example.com" autocomplete="email" dir="ltr" required>
+            <span class="field-error" aria-live="polite"></span>
+          </div>
+          <div class="field">
+            <label for="regPhone">شمارهٔ موبایل</label>
+            <input id="regPhone" name="phone" type="tel" placeholder="۰۹۱۲۳۴۵۶۷۸۹" autocomplete="tel" dir="ltr" required>
+            <span class="field-error" aria-live="polite"></span>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="regPass">رمز عبور</label>
+            <input id="regPass" name="password" type="password" placeholder="حداقل ۶ کاراکتر" autocomplete="new-password" required>
+            <span class="field-error" aria-live="polite"></span>
+          </div>
+          <div class="field">
+            <label for="regPass2">تکرار رمز عبور</label>
+            <input id="regPass2" name="password2" type="password" placeholder="دوباره وارد کنید" autocomplete="new-password" required>
+            <span class="field-error" aria-live="polite"></span>
+          </div>
+        </div>
+        <label class="check-row" style="margin-bottom:1rem;align-items:flex-start">
+          <input id="regAgree" name="agree" type="checkbox">
+          <span class="check-box" style="margin-top:.25rem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg></span>
+          <span style="font-size:.82rem">قوانین و <a href="terms.html" style="color:var(--red);font-weight:700">شرایط خرید</a> و <a href="privacy.html" style="color:var(--red);font-weight:700">حریم خصوصی</a> لادینو را می‌پذیرم.</span>
+        </label>
+        <button class="btn btn-red btn-lg btn-block" type="submit">ایجاد حساب کاربری</button>
+      </form>
+
+      <div class="auth-foot">
+        <span>قبلاً ثبت‌نام کرده‌اید؟ <a href="login.html">ورود به حساب</a></span>
+      </div>
+    </div>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>

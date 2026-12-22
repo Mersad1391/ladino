@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#e5173f">
+  <meta name="description" content="ورود به حساب کاربری فروشگاه لادینو؛ مشاهده سفارش‌ها، علاقه‌مندی‌ها و تسویهٔ سریع‌تر.">
+  <title>ورود به حساب | لادینو</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Vazirmatn:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="login">
+
+  <div class="auth-wrap">
+    <div class="auth-card reveal">
+      <div class="auth-logo"><a href="index.html" aria-label="لادینو"><img src="assets/logo.svg" alt="" width="52" height="52"></a></div>
+      <span class="eyebrow" style="justify-content:center">خوش آمدید دوباره</span>
+      <h1 class="display">ورود به حساب لادینو</h1>
+      <p class="auth-sub">وارد شوید تا سفارش‌ها و علاقه‌مندی‌های خود را دنبال کنید.</p>
+
+      <form id="loginForm" novalidate>
+        <div class="field">
+          <label for="loginEmail">ایمیل</label>
+          <input id="loginEmail" name="email" type="email" placeholder="name@example.com" autocomplete="email" dir="ltr" required>
+          <span class="field-error" aria-live="polite"></span>
+        </div>
+        <div class="field">
+          <label for="loginPass">رمز عبور</label>
+          <input id="loginPass" name="password" type="password" placeholder="رمز عبور خود را وارد کنید" autocomplete="current-password" required>
+          <span class="field-error" aria-live="polite"></span>
+        </div>
+        <button class="btn btn-red btn-lg btn-block" type="submit">ورود به حساب</button>
+      </form>
+
+      <div class="auth-foot">
+        <span>هنوز حساب ندارید؟ <a href="register.html">ثبت‌نام رایگان</a></span>
+        <a href="forgot-password.html" style="color:var(--muted)">رمز عبور را فراموش کرده‌اید؟</a>
+      </div>
+      <div class="auth-demo">
+        برای آزمون قالب، ابتدا از <a href="register.html">صفحهٔ ثبت‌نام</a> یک حساب بسازید یا از حساب آزمایشی زیر استفاده کنید:<br>
+        <b>ایمیل:</b> <span dir="ltr">demo@ladino.shop</span> · <b>رمز:</b> <span dir="ltr">123456</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>

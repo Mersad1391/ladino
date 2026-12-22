@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#e5173f">
+  <meta name="description" content="تسویه و پرداخت سفارش در فروشگاه لادینو؛ وارد کردن آدرس تحویل و اطلاعات پرداخت.">
+  <title>تسویه و پرداخت | لادینو</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Vazirmatn:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="checkout">
+
+  <div class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="مسیر صفحه"><a href="index.html">خانه</a><span class="sep">/</span><a href="cart.html">سبد خرید</a><span class="sep">/</span><span>تسویه و پرداخت</span></nav>
+      <h1 class="page-title display">تسویه و پرداخت</h1>
+      <p class="page-sub">آخرین گام تا رسیدن سفارش به دست شما</p>
+    </div>
+  </div>
+
+  <main class="container cart-wrap">
+    <div class="empty-cart" id="checkoutEmpty" style="display:none">
+      <div class="bag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l1.5 13.5a1 1 0 0 1-1 1.1H5.5a1 1 0 0 1-1-1.1L6 7Z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg></div>
+      <h2 class="display">سبد خرید خالی است</h2>
+      <p>برای تسویه، ابتدا محصولی به سبد خرید اضافه کنید.</p>
+      <a class="btn btn-red btn-lg" href="shop.html">رفتن به فروشگاه</a>
+    </div>
+
+    <div class="cart-layout" id="checkoutWrap" style="display:none">
+      <form class="form-card" id="checkoutForm" novalidate>
+        <h2 class="display">اطلاعات تحویل و پرداخت</h2>
+        <p>فیلدها را با دقت پر کنید؛ سفارش بلافاصله در حساب شما ثبت می‌شود.</p>
+        <div class="form-row">
+          <div class="field"><label for="coName">نام و نام خانوادگی گیرنده</label><input id="coName" name="name" type="text" placeholder="نام کامل" required><span class="field-error"></span></div>
+          <div class="field"><label for="coPhone">شمارهٔ موبایل</label><input id="coPhone" name="phone" type="tel" placeholder="۰۹۱۲۳۴۵۶۷۸۹" dir="ltr" required><span class="field-error"></span></div>
+        </div>
+        <div class="field"><label for="coEmail">ایمیل (برای ارسال فاکتور)</label><input id="coEmail" name="email" type="email" placeholder="name@example.com" dir="ltr"><span class="field-error"></span></div>
+        <div class="field"><label for="coAddress">نشانی کامل تحویل</label><textarea id="coAddress" name="address" placeholder="استان، شهر، خیابان، پلاک و کد پستی…" required></textarea><span class="field-error"></span></div>
+        <h3 style="font-size:1rem;margin-top:1.4rem">روش پرداخت را انتخاب کنید</h3>
+        <div class="pay-methods" role="radiogroup" aria-label="روش پرداخت">
+          <label class="pay-method selected" data-method-card="gateway">
+            <input type="radio" name="method" value="gateway" checked>
+            <span class="pay-radio"></span>
+            <span><strong>درگاه پرداخت بانکی</strong><small>پرداخت آنلاین امن با کارت عضو شتاب</small></span>
+            <span class="pay-badge">پیشفرض</span>
+          </label>
+          <label class="pay-method" data-method-card="bank">
+            <input type="radio" name="method" value="bank">
+            <span class="pay-radio"></span>
+            <span><strong>کارت به کارت</strong><small>واریز به حساب لادینو و تأیید دستی</small></span>
+          </label>
+        </div>
+
+        <div id="payGatewayBox" class="pay-box">
+          <div class="note-box" style="margin-top:0"><strong>درگاه امن لادینو:</strong> اطلاعات کارت شما مستقیماً از طریق درگاه بانکی پردازش می‌شود.</div>
+          <div class="field">
+            <label for="coCard">شمارهٔ کارت (۱۶ رقم)</label>
+            <input id="coCard" name="card" type="text" inputmode="numeric" maxlength="19" placeholder="۶۰۳۷ ۹۹۹۹ ۹۹۹۹ ۹۹۹۹" dir="ltr">
+            <span class="field-error"></span>
+          </div>
+          <div class="form-row">
+            <div class="field"><label for="coExp">تاریخ انقضا</label><input id="coExp" name="exp" type="text" placeholder="MM/YY" dir="ltr"></div>
+            <div class="field"><label for="coCvv">CVV</label><input id="coCvv" name="cvv" type="password" inputmode="numeric" maxlength="4" placeholder="•••" dir="ltr"></div>
+          </div>
+        </div>
+
+        <div id="payBankBox" class="pay-box" style="display:none">
+          <div class="bank-box">
+            <p>مبلغ دقیق سفارش را به شمارهٔ کارت زیر واریز کنید و سپس دکمهٔ ثبت سفارش را بزنید؛ کارشناس لادینو پس از تأیید واریزی، ارسال را آغاز می‌کند.</p>
+            <div class="bank-line"><span>نام صاحب حساب</span><strong>فروشگاه آنلاین لادینو</strong></div>
+            <div class="bank-line"><span>شمارهٔ کارت</span><strong dir="ltr">6037 9999 8888 1234</strong></div>
+            <div class="bank-line"><span>مبلغ قابل واریز</span><strong id="bankAmount" style="color:var(--red)"></strong></div>
+            <button class="btn btn-outline btn-sm" id="copyBankCard" type="button">کپی شمارهٔ کارت</button>
+          </div>
+        </div>
+
+        <button class="btn btn-red btn-lg btn-block" type="submit">تأیید و ثبت سفارش</button>
+      </form>
+
+      <aside class="cart-summary" aria-label="خلاصهٔ پرداخت">
+        <h3 class="display" style="font-size:1.25rem">خلاصهٔ سفارش</h3>
+        <div id="coItems" style="display:grid;gap:.5rem"></div>
+        <div class="sum-row" style="border-top:1px dashed var(--line);padding-top:.7rem"><span>جمع کالاها</span><span id="coSub"></span></div>
+        <div class="sum-row discount"><span>تخفیف لادینو</span><span id="coDisc"></span></div>
+        <div class="sum-row discount" id="coCouponRow" style="display:none">
+          <span>کد تخفیف (<b id="coCouponCode" dir="ltr"></b>)</span><span id="coCoupon"></span>
+        </div>
+        <div class="sum-row"><span>هزینهٔ ارسال</span><span id="coShip"></span></div>
+        <div class="sum-total"><span>مبلغ قابل پرداخت</span><b id="coTotal"></b></div>
+        <div class="ship-note"><span data-icon="shield"></span> پرداخت امن و ثبت سفارش در حساب کاربری</div>
+        <a class="btn btn-outline btn-block btn-sm" href="cart.html">بازگشت به سبد خرید</a>
+      </aside>
+    </div>
+
+    <div class="info-panel" id="checkoutDone" style="display:none;max-width:640px;margin-inline:auto;text-align:center">
+      <svg class="ok-mark" viewBox="0 0 52 52" aria-hidden="true"><circle pathLength="1" cx="26" cy="26" r="23"/><path pathLength="1" d="m15.5 27 7 7L37 19.5"/></svg>
+      <span class="eyebrow" style="justify-content:center">ثبت موفق</span>
+      <h2 class="display">سفارش شما با موفقیت ثبت شد</h2>
+      <p>شمارهٔ سفارش: <strong id="doneCode" dir="ltr" style="color:var(--red)"></strong></p>
+      <p>اکنون می‌توانید وضعیت مرسوله را پیگیری کنید یا به خرید ادامه دهید.</p>
+      <div style="display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap;margin-top:1.2rem">
+        <a class="btn btn-red" id="doneTrack" href="order-tracking.html">پیگیری سفارش</a>
+        <a class="btn btn-outline" href="shop.html">ادامهٔ خرید</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="main.js"></script>
+</body>
+</html>

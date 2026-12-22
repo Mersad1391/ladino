@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#e5173f">
+  <meta name="description" content="مرکز پشتیبانی مشتریان لادینو؛ ارسال تیکت، پرسش‌های متداول، پیگیری سفارش و راهنمای خرید.">
+  <title>مرکز پشتیبانی | لادینو</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Vazirmatn:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="support">
+
+  <div class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="مسیر صفحه"><a href="index.html">خانه</a><span class="sep">/</span><span>پشتیبانی</span></nav>
+      <h1 class="page-title display">مرکز پشتیبانی لادینو</h1>
+      <p class="page-sub">هر آنچه برای خریدی مطمئن نیاز دارید، در یک جا</p>
+    </div>
+  </div>
+
+  <main class="container info-page">
+    <div class="stat-cards reveal">
+      <div class="stat-card"><strong>۹ – ۲۱</strong><span>ساعات پاسخگویی</span></div>
+      <div class="stat-card"><strong>۲۴ ساعت</strong><span>زمان پاسخ به تیکت</span></div>
+      <div class="stat-card"><strong>۴٫۸ / ۵</strong><span>رضایت مشتریان</span></div>
+      <div class="stat-card"><strong>۰۲۱–۸۸۴۵۲۰۱۰</strong><span>تلفن پشتیبانی</span></div>
+    </div>
+
+    <div class="info-layout">
+      <aside class="info-nav" aria-label="بخش‌های پشتیبانی">
+        <h3>راهنمای سریع</h3>
+        <a href="#ticket" class="active">ارسال تیکت</a>
+        <a href="order-tracking.html">پیگیری سفارش</a>
+        <a href="size-guide.html">راهنمای سایز</a>
+        <a href="shipping.html">ارسال و تحویل</a>
+        <a href="returns.html">بازگشت کالا</a>
+        <a href="faq.html">پرسش‌های متداول</a>
+        <a href="contact.html">اطلاعات تماس</a>
+      </aside>
+
+      <div style="display:grid;gap:1.4rem">
+        <section class="info-panel" id="ticket">
+          <span class="ticket-badge"> پاسخ در کمتر از ۲۴ ساعت</span>
+          <h2 class="display">ارسال درخواست به پشتیبانی</h2>
+          <p>پیام خود را ثبت کنید تا کارشناس مربوطه با شما تماس بگیرد.</p>
+          <form data-simple-form data-success="تیکت پشتیبانی شما ثبت شد؛ به‌زودی پاسخ می‌دهیم ✦" novalidate style="margin-top:1.2rem">
+            <div class="form-row">
+              <div class="field"><label for="sName">نام و نام خانوادگی</label><input id="sName" name="name" type="text" required placeholder="نام شما"><span class="field-error"></span></div>
+              <div class="field"><label for="sEmail">ایمیل یا شمارهٔ تماس</label><input id="sEmail" name="contact" type="email" required placeholder="name@example.com" dir="ltr"><span class="field-error"></span></div>
+            </div>
+            <div class="form-row">
+              <div class="field"><label for="sOrder">شمارهٔ سفارش (اختیاری)</label><input id="sOrder" name="order" type="text" placeholder="مثلاً LDN-۱۲۳۴"></div>
+              <div class="field"><label for="sSubject">موضوع درخواست</label>
+                <select id="sSubject" name="subject" required>
+                  <option value="">انتخاب کنید…</option>
+                  <option>پیگیری سفارش</option>
+                  <option>تغییر یا لغو سفارش</option>
+                  <option>بازگشت و تعویض کالا</option>
+                  <option>راهنمای سایز</option>
+                  <option>مشکل در پرداخت</option>
+                  <option>سایر موارد</option>
+                </select>
+                <span class="field-error"></span>
+              </div>
+            </div>
+            <div class="field"><label for="sMsg">توضیح کامل</label><textarea id="sMsg" name="message" required placeholder="جزئیات درخواست خود را بنویسید…"></textarea><span class="field-error"></span></div>
+            <button class="btn btn-red btn-lg" type="submit">ثبت درخواست</button>
+          </form>
+        </section>
+
+        <section class="info-panel faq-group">
+          <h2 class="display">پرسش‌های پرتکرار پشتیبانی</h2>
+          <div class="faq-item"><button class="faq-q" type="button" aria-expanded="false">سفارش من کی ارسال می‌شود؟<span class="faq-icon">+</span></button><div class="faq-a"><p>سفارش‌های تهران طی ۲۴ تا ۴۸ ساعت کاری و شهرستان‌ها طی ۲ تا ۴ روز کاری تحویل می‌شوند. وضعیت دقیق را در <a href="order-tracking.html" style="color:var(--red);font-weight:700">پیگیری سفارش</a> ببینید.</p></div></div>
+          <div class="faq-item"><button class="faq-q" type="button" aria-expanded="false">آدرس تحویل را اشتباه وارد کردم، چه کنم؟<span class="faq-icon">+</span></button><div class="faq-a"><p>بلافاصله با پشتیبانی تماس بگیرید یا تیکت بفرستید و شمارهٔ سفارش را اعلام کنید. پیش از خروج بسته از انبار، آدرس اصلاح می‌شود.</p></div></div>
+          <div class="faq-item"><button class="faq-q" type="button" aria-expanded="false">چطور کالا را تعویض کنم؟<span class="faq-icon">+</span></button><div class="faq-a"><p>تا ۷ روز پس از تحویل، مطابق <a href="returns.html" style="color:var(--red);font-weight:700">رویهٔ بازگشت کالا</a> درخواست تعویض ثبت کنید؛ هزینهٔ ارسال مجدد برای تعویض سایز رایگان است.</p></div></div>
+        </section>
+
+        <div class="note-box">برای گفتگوی فوری، همه‌روزه ۹ تا ۲۱ با شمارهٔ <a href="tel:+982188452010" dir="ltr" style="color:var(--red);font-weight:800">۰۲۱–۸۸۴۵۲۰۱۰</a> تماس بگیرید.</div>
+      </div>
+    </div>
+  </main>
+
+  <script src="main.js"></script>
+</body>
+</html>

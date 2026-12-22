@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="لوگوی لادینو">
+  <rect width="64" height="64" rx="16" fill="#e5173f"/>
+  <path d="M32 13.5a6.5 6.5 0 0 1 6.5 6.5c0 3-1.9 4.5-3.7 5.7-1.3.9-2.3 1.6-2.3 3v1.6" fill="none" stroke="#ffffff" stroke-width="3.4" stroke-linecap="round"/>
+  <path d="M32 30.5 12.8 43.4a3.7 3.7 0 0 0 2.1 6.8h34.2a3.7 3.7 0 0 0 2.1-6.8L32 30.5Z" fill="none" stroke="#ffffff" stroke-width="3.4" stroke-linejoin="round"/>
+  <circle cx="49.5" cy="15.5" r="5" fill="#ffd23f"/>
+</svg>

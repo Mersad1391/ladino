@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#e5173f">
+  <meta name="description" content="سبد خرید فروشگاه لادینو؛ مدیریت تعداد، مشاهدهٔ تخفیف‌ها و ثبت سفارش.">
+  <title>سبد خرید | فروشگاه لادینو</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Vazirmatn:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="cart">
+
+  <!-- هدر -->
+  <header class="site-header">
+    <div class="container header-main">
+      <button class="icon-btn menu-toggle" id="menuToggle" type="button" aria-label="باز کردن منو" aria-expanded="false" aria-controls="drawer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <a class="brand" href="index.html" aria-label="لادینو — صفحه اصلی">
+        <img src="assets/logo.svg" alt="" width="46" height="46">
+        <span><span class="brand-name">لادینو</span><span class="brand-sub">فروشگاه آنلاین پوشاک</span></span>
+      </a>
+      <form class="search-box" data-search-form role="search">
+        <input type="search" placeholder="جستجو در لادینو؛ مثلاً پالتو قرمز…" aria-label="جستجوی محصول">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+      </form>
+      <div class="header-actions">
+        <button class="hbtn" type="button" data-login>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5"/></svg>
+          <span class="hbtn-label">ورود | ثبت‌نام</span>
+        </button>
+        <a class="hbtn" href="cart.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.6"/><circle cx="17.5" cy="20" r="1.6"/><path d="M2.5 3.5h2.4l2.5 12h11.1l2-8.5H6.1"/></svg>
+          <span class="hbtn-label">سبد خرید</span>
+          <span class="cart-count">۰</span>
+        </a>
+      </div>
+    </div>
+    <nav class="site-nav" aria-label="ناوبری اصلی">
+      <div class="container nav-inner">
+        <ul class="nav-links">
+          <li><a href="index.html" data-nav="home">خانه</a></li>
+          <li><a href="shop.html" data-nav="shop">فروشگاه</a></li>
+          <li>
+            <a class="hot" href="shop.html?sale=1">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 2c.6 3-0.6 4.9-2.2 6.6C9.6 10.4 8 12.2 8 15a4.9 4.9 0 0 0 9.8.4c1.5-1 2.4-2.8 2.2-4.9-1.3 1-2.3 1.3-3.2 1.1.8-1.6 1-3.9-.4-6.2-.9 1.4-2 2-3 2.2.4-1.6 0-3.9.1-5.6Z"/></svg>
+              شگفت‌انگیزها
+            </a>
+          </li>
+          <li><a href="shop.html?cat=men">مردانه</a></li>
+          <li><a href="shop.html?cat=women">زنانه</a></li>
+          <li><a href="shop.html?cat=set">ست و استایل</a></li>
+          <li><a href="shop.html?cat=sport">ورزشی</a></li>
+          <li><a href="contact.html" data-nav="contact">تماس با ما</a></li>
+        </ul>
+        <div class="nav-side">
+          <span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 6h13v11h-13zM14.5 10h4l3 3v4h-7z"/><circle cx="6" cy="18.5" r="1.8"/><circle cx="18" cy="18.5" r="1.8"/></svg>
+            ارسال رایگان بالای ۱٬۵۰۰٬۰۰۰ تومان
+          </span>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <aside class="drawer" id="drawer" aria-label="منوی موبایل">
+    <div class="drawer-head">
+      <a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="40" height="40"><span><span class="brand-name" style="font-size:1.4rem">لادینو</span></span></a>
+      <button class="icon-btn" type="button" data-drawer-close aria-label="بستن منو">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <nav class="drawer-links" aria-label="لینک‌های منو">
+      <a href="index.html" data-nav="home">خانه</a>
+      <a href="shop.html" data-nav="shop">فروشگاه</a>
+      <a href="shop.html?sale=1">شگفت‌انگیزها</a>
+      <a href="shop.html?cat=men">مردانه</a>
+      <a href="shop.html?cat=women">زنانه</a>
+      <a href="shop.html?cat=set">ست و استایل</a>
+      <a href="shop.html?cat=sport">ورزشی</a>
+      <a href="contact.html" data-nav="contact">تماس با ما</a>
+    </nav>
+    <div class="drawer-foot">
+      <form class="search-box" data-search-form role="search" style="display:block;max-width:none">
+        <input type="search" placeholder="جستجو در لادینو…" aria-label="جستجوی محصول">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+      </form>
+      <button class="btn btn-red btn-block" type="button" data-login>ورود | ثبت‌نام</button>
+    </div>
+  </aside>
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+
+  <div class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="مسیر صفحه">
+        <a href="index.html">خانه</a><span class="sep">/</span><a href="shop.html">فروشگاه</a><span class="sep">/</span><span>سبد خرید</span>
+      </nav>
+      <h1 class="page-title display">سبد خرید شما</h1>
+      <p class="page-sub">اقلام، تعداد و هزینه‌ها را پیش از ثبت سفارش مرور کنید</p>
+    </div>
+  </div>
+
+  <main class="container cart-wrap">
+    <!-- سبد خالی -->
+    <div class="empty-cart" id="cartEmpty" style="display:none">
+      <div class="bag">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l1.5 13.5a1 1 0 0 1-1 1.1H5.5a1 1 0 0 1-1-1.1L6 7Z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg>
+      </div>
+      <h2 class="display">سبد خرید شما خالی است!</h2>
+      <p>هنوز چیزی به سبد اضافه نکرده‌اید؛ از شگفت‌انگیزهای امروز شروع کنید.</p>
+      <a class="btn btn-red btn-lg" href="shop.html?sale=1">مشاهدهٔ شگفت‌انگیزها</a>
+    </div>
+
+    <div class="cart-layout">
+      <div class="cart-list" id="cartList"></div>
+
+      <aside class="cart-summary" id="cartSummary" aria-label="خلاصه سفارش">
+        <h3 class="display" style="font-size:1.25rem">خلاصه سفارش</h3>
+        <div class="ship-note">
+          <span id="shipNote"></span>
+          <div class="ship-progress"><div class="ship-fill" id="shipFill"></div></div>
+        </div>
+        <form class="coupon-form" id="couponForm">
+          <label for="couponInput">کد تخفیف دارید؟</label>
+          <div class="coupon-row">
+            <input id="couponInput" type="text" placeholder="مثلاً LADINO10" dir="ltr" aria-label="کد تخفیف">
+            <button class="btn btn-red btn-sm" type="submit">اعمال</button>
+          </div>
+          <span class="coupon-hint" id="couponHint">کدهای فعال: LADINO10 · NOOR20 · WELCOME</span>
+          <button class="coupon-remove" id="couponRemove" type="button" style="display:none">حذف کد تخفیف</button>
+        </form>
+        <div class="sum-row"><span>قیمت کالاها</span><span id="sumSubtotal"></span></div>
+        <div class="sum-row discount"><span>سود شما از خرید</span><span id="sumDiscount"></span></div>
+        <div class="sum-row discount" id="sumCouponRow" style="display:none">
+          <span>کد تخفیف (<b id="sumCouponCode" dir="ltr"></b>)</span><span id="sumCoupon"></span>
+        </div>
+        <div class="sum-row"><span>هزینه ارسال</span><span id="sumShip"></span></div>
+        <div class="sum-total"><span>مبلغ قابل پرداخت</span><b id="sumTotal"></b></div>
+        <button class="btn btn-red btn-lg btn-block" id="checkoutBtn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6 15h4"/></svg>
+          ادامه فرآیند خرید
+        </button>
+        <a class="btn btn-outline btn-block btn-sm" href="shop.html">ادامهٔ خرید</a>
+      </aside>
+    </div>
+  </main>
+
+  <!-- فوتر -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <a class="brand" href="index.html">
+            <img src="assets/logo.svg" alt="" width="46" height="46">
+            <span><span class="brand-name">لادینو</span><span class="brand-sub">فروشگاه آنلاین پوشاک</span></span>
+          </a>
+          <p>لادینو فروشگاه آنلاین پوشاک است؛ از تیشرت و جین تا پالتو و کت چرم. جنس درجه یک، قیمت منصفانه و ارسال سریع به سراسر ایران.</p>
+          <div class="socials">
+            <a href="contact.html" aria-label="اینستاگرام لادینو"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg></a>
+            <a href="contact.html" aria-label="تلگرام لادینو"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="m21 4-4 16-6.5-4.5L7 19l.5-4.5L21 4ZM21 4 4 12l3.5 2.5"/></svg></a>
+            <a href="contact.html" aria-label="واتس‌اپ لادینو"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.7-1.2A9 9 0 1 0 12 3Z"/></svg></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>دسترسی سریع</h4>
+          <a href="index.html">خانه</a>
+          <a href="shop.html">فروشگاه</a>
+          <a href="shop.html?sale=1">شگفت‌انگیزها</a>
+          <a href="cart.html">سبد خرید</a>
+          <a href="contact.html">درباره لادینو</a>
+        </div>
+        <div class="footer-col">
+          <h4>خدمات مشتریان</h4>
+          <a href="contact.html#faq">پرسش‌های متداول</a>
+          <a href="contact.html">رویهٔ بازگرداندن کالا</a>
+          <a href="contact.html">پیگیری سفارش</a>
+          <a href="contact.html">شرایط استفاده</a>
+          <a href="contact.html">حریم خصوصی</a>
+        </div>
+        <div class="footer-col">
+          <h4>اطلاعات تماس</h4>
+          <ul class="footer-contact">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>تهران، خیابان ولیعصر، پاساژ لادینو</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg><span dir="ltr">۰۲۱–۸۸۴۵۲۰۱۰</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span dir="ltr">hello@ladino.shop</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>پاسخگویی همه‌روزه ۹ تا ۲۱</li>
+          </ul>
+        </div>
+      </div>
+      <div class="trust-row" aria-label="نشان‌های اعتماد">
+        <span class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 4 5.5v6c0 5 3.4 8.6 8 10.5 4.6-1.9 8-5.5 8-10.5v-6L12 2Z"/><path d="m8.5 12 2.5 2.5 4.5-4.5"/></svg>نماد اعتماد الکترونیکی</span>
+        <span class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6 15h4"/></svg>درگاه پرداخت امن</span>
+        <span class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 6h13v11h-13zM14.5 10h4l3 3v4h-7z"/><circle cx="6" cy="18.5" r="1.8"/><circle cx="18" cy="18.5" r="1.8"/></svg>ارسال به سراسر ایران</span>
+        <span class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5"/></svg>۷ روز ضمانت بازگشت</span>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="year">۱۴۰۴</span> فروشگاه لادینو — تمامی حقوق محفوظ است.</span>
+        <span>قالب لادینو · ساخته‌شده با HTML، CSS و JavaScript خالص</span>
+      </div>
+    </div>
+  </footer>
+
+  <button class="to-top" id="toTop" type="button" aria-label="بازگشت به بالا">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </button>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="main.js"></script>
+</body>
+</html>

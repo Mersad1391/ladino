@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#e5173f">
+  <meta name="description" content="پنل کاربری لادینو؛ مشاهدهٔ سفارش‌ها، علاقه‌مندی‌ها، کدهای تخفیف و اطلاعات حساب.">
+  <title>حساب من | لادینو</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Vazirmatn:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="account">
+
+  <section class="account-hero">
+    <div class="container account-hero-inner">
+      <div class="account-user">
+        <div class="account-avatar" id="accAvatar">ل</div>
+        <div>
+          <span class="account-welcome">به پنل شخصی لادینو خوش آمدید</span>
+          <h1 class="display">سلام، <span id="accName">کاربر</span> عزیز</h1>
+          <p><span id="accEmail" dir="ltr"></span> · عضو باشکوه لادینو</p>
+        </div>
+      </div>
+      <div class="account-hero-actions">
+        <a class="btn btn-white" href="shop.html">ادامهٔ خرید</a>
+        <button class="btn btn-ghost-white" type="button" data-logout>خروج از حساب</button>
+      </div>
+    </div>
+  </section>
+
+  <main class="container account-main">
+    <div class="account-cards">
+      <a class="account-stat" href="order-tracking.html">
+        <span class="account-stat-icon" data-icon="box"></span>
+        <strong id="accOrderCount">۰</strong>
+        <span>سفارش‌های من</span>
+        <small>پیگیری وضعیت مرسولات <span data-icon="arrow"></span></small>
+      </a>
+      <a class="account-stat" href="wishlist.html">
+        <span class="account-stat-icon" data-icon="heart"></span>
+        <strong id="accWishCount">۰</strong>
+        <span>علاقه‌مندی‌ها</span>
+        <small>محصولات ذخیره‌شده <span data-icon="arrow"></span></small>
+      </a>
+      <a class="account-stat" href="cart.html">
+        <span class="account-stat-icon" data-icon="cart"></span>
+        <strong>سبد</strong>
+        <span>سبد خرید فعلی</span>
+        <small>مشاهده و تسویه <span data-icon="arrow"></span></small>
+      </a>
+      <a class="account-stat" href="support.html">
+        <span class="account-stat-icon" data-icon="chat"></span>
+        <strong>۹ تا ۲۱</strong>
+        <span>پشتیبانی اختصاصی</span>
+        <small>ارسال تیکت یا تماس <span data-icon="arrow"></span></small>
+      </a>
+    </div>
+
+    <div class="account-grid">
+      <aside class="account-side">
+        <h3>ناوبری حساب</h3>
+        <a href="account.html" class="active">داشبورد من</a>
+        <a href="order-tracking.html">پیگیری سفارش</a>
+        <a href="wishlist.html">علاقه‌مندی‌ها</a>
+        <a href="cart.html">سبد خرید</a>
+        <a href="checkout.html">تسویه و پرداخت</a>
+        <a href="support.html">مرکز پشتیبانی</a>
+        <div class="account-side-note">
+          <strong>کد تخفیف عضویت</strong>
+          <span dir="ltr">LADINO10</span>
+          <small>۱۰٪ تخفیف در سبد خرید وارد کنید</small>
+        </div>
+      </aside>
+
+      <div class="account-content">
+        <section class="info-panel account-section">
+          <div class="section-head" style="margin-bottom:1rem">
+            <div><span class="eyebrow">اطلاعات من</span><h2 class="display">مشخصات حساب کاربری</h2></div>
+          </div>
+          <div class="account-info-grid">
+            <div class="account-info-item"><small>نام و نام خانوادگی</small><strong id="accName2"></strong></div>
+            <div class="account-info-item"><small>ایمیل ثبت‌شده</small><strong id="accEmail2" dir="ltr"></strong></div>
+            <div class="account-info-item"><small>شمارهٔ موبایل</small><strong id="accPhone" dir="ltr"></strong></div>
+          </div>
+        </section>
+
+        <section class="info-panel account-section">
+          <div class="section-head" style="margin-bottom:1rem">
+            <div><span class="eyebrow">تاریخچه</span><h2 class="display">آخرین سفارش‌های من</h2></div>
+            <a class="section-link" href="order-tracking.html">پیگیری سفارش <span data-icon="arrow"></span></a>
+          </div>
+          <div class="cart-list" id="accOrders"></div>
+        </section>
+
+        <section class="info-panel account-section">
+          <span class="eyebrow">دسترسی سریع</span>
+          <h2 class="display">همهٔ خدمات لادینو</h2>
+          <div class="quick-grid">
+            <a href="faq.html">پرسش‌های متداول</a>
+            <a href="size-guide.html">راهنمای سایز</a>
+            <a href="shipping.html">ارسال و تحویل</a>
+            <a href="returns.html">بازگرداندن کالا</a>
+            <a href="contact.html">تماس با ما</a>
+            <a href="about.html">درباره لادینو</a>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script src="main.js"></script>
+</body>
+</html>

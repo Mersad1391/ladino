@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#e5173f">
+  <meta name="description" content="لادینو؛ فروشگاه آنلاین پوشاک مردانه، زنانه، ست و ورزشی با ارسال سریع، ۷ روز ضمانت بازگشت و حراج‌های شگفت‌انگیز.">
+  <title>لادینو | فروشگاه آنلاین پوشاک</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="preconnect" href="https://images.pexels.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Vazirmatn:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    /* پردهٔ ورود فقط یک بار در هر نشست و نه برای کاربرانی که حرکت کمتر خواسته‌اند */
+    try {
+      if (sessionStorage.getItem('ladino-intro') || matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('no-intro');
+      else sessionStorage.setItem('ladino-intro', '1');
+    } catch (e) { document.documentElement.classList.add('no-intro'); }
+  </script>
+</head>
+<body data-page="home">
+
+  <!-- پردهٔ ورود: فقط CSS، بدون نیاز به JavaScript کنار می‌رود -->
+  <div class="intro" aria-hidden="true">
+    <svg viewBox="0 0 130 78" width="190" height="114" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+      <path pathLength="1" d="M54 22a11 11 0 1 1 17 9c-4 3-6 5-6 10v5L14 66a5 5 0 0 0 2 9.6h98a5 5 0 0 0 2-9.6L65 46"/>
+    </svg>
+    <span class="intro-name">لادینو</span>
+  </div>
+
+  <!-- هدر و فوتر مشترک را main.js می‌سازد -->
+  <main>
+    <!-- رگال متحرک -->
+    <section class="rail-hero" aria-labelledby="railTitle">
+      <div class="rail-stage">
+        <div class="rail-bar" aria-hidden="true"></div>
+        <div class="rail-track" id="railTrack"></div>
+      </div>
+      <div class="rail-floor">
+        <div class="container rail-copy">
+          <div>
+            <h1 class="rail-title" id="railTitle">
+              <span class="word" style="--i:0"><span>رگال</span></span>
+              <span class="word" style="--i:1"><span>پاییز</span></span>
+              <span class="word" style="--i:2"><span>را</span></span>
+              <span class="word" style="--i:3"><span>ورق</span></span>
+              <span class="word" style="--i:4"><span>بزنید</span></span>
+            </h1>
+            <p class="rail-sub">بافت، هودی، پالتو و ست ورزشی، تا ۴۰٪ ارزان‌تر. رگال را بکشید و روی هر لباس بزنید تا جزئیاتش را ببینید.</p>
+          </div>
+          <div class="rail-actions">
+            <a class="btn btn-white btn-lg" href="sale.html">خرید تخفیف‌دارها</a>
+            <a class="btn btn-ghost-white btn-lg" href="shop.html">همهٔ لباس‌ها</a>
+            <span class="rail-push">
+              <button class="sc-btn" id="railPrev" type="button" aria-label="لباس‌های قبلی رگال"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+              <button class="sc-btn" id="railNext" type="button" aria-label="لباس‌های بعدی رگال"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- دسته‌بندی‌ها -->
+    <section class="container strip-wrap" aria-label="دسته‌بندی‌های فروشگاه">
+      <div class="cats-row">
+        <a class="cat-item reveal" style="--i:0" href="shop.html?cat=men"><span class="cat-img"><img src="https://images.pexels.com/photos/6764728/pexels-photo-6764728.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=200&h=200" alt="" loading="lazy"></span><span class="cat-name">مردانه</span></a>
+        <a class="cat-item reveal" style="--i:1" href="shop.html?cat=women"><span class="cat-img"><img src="https://images.pexels.com/photos/19220726/pexels-photo-19220726.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=200&h=200" alt="" loading="lazy"></span><span class="cat-name">زنانه</span></a>
+        <a class="cat-item reveal" style="--i:2" href="shop.html?cat=set"><span class="cat-img"><img src="https://images.pexels.com/photos/5975344/pexels-photo-5975344.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=200&h=200" alt="" loading="lazy"></span><span class="cat-name">ست و استایل</span></a>
+        <a class="cat-item reveal" style="--i:3" href="shop.html?cat=sport"><span class="cat-img"><img src="https://images.pexels.com/photos/37124614/pexels-photo-37124614.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=200&h=200" alt="" loading="lazy"></span><span class="cat-name">ورزشی</span></a>
+        <a class="cat-item reveal" style="--i:4" href="shop.html?q=تیشرت"><span class="cat-img"><img src="https://images.pexels.com/photos/37704850/pexels-photo-37704850.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=200&h=200" alt="" loading="lazy"></span><span class="cat-name">تیشرت</span></a>
+        <a class="cat-item reveal" style="--i:5" href="shop.html?q=هودی"><span class="cat-img"><img src="https://images.pexels.com/photos/28701960/pexels-photo-28701960.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=200&h=200" alt="" loading="lazy"></span><span class="cat-name">هودی</span></a>
+        <a class="cat-item reveal" style="--i:6" href="shop.html?q=بافت"><span class="cat-img"><img src="https://images.pexels.com/photos/6665272/pexels-photo-6665272.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=200&h=200" alt="" loading="lazy"></span><span class="cat-name">بافت</span></a>
+        <a class="cat-item reveal" style="--i:7" href="shop.html?q=پالتو"><span class="cat-img"><img src="https://images.pexels.com/photos/7818313/pexels-photo-7818313.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=200&h=200" alt="" loading="lazy"></span><span class="cat-name">پالتو</span></a>
+      </div>
+    </section>
+
+    <!-- کادر ۱: شگفت‌انگیز -->
+    <section class="container strip-wrap" aria-labelledby="stOffer">
+      <div class="offer-strip strip" data-strip="offer">
+        <div class="offer-head">
+          <div class="offer-title-wrap">
+            <h2 class="offer-title" id="stOffer">
+              <svg class="ic-zap" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2Z"/></svg>
+              پیشنهاد شگفت‌انگیز
+            </h2>
+            <div class="countdown" role="timer" aria-label="زمان باقی‌مانده تا پایان پیشنهاد">
+              <div class="cd-cell"><span class="cd-num" id="cdH">۰۰</span><span class="cd-label">ساعت</span></div>
+              <span class="cd-sep">:</span>
+              <div class="cd-cell"><span class="cd-num" id="cdM">۰۰</span><span class="cd-label">دقیقه</span></div>
+              <span class="cd-sep">:</span>
+              <div class="cd-cell"><span class="cd-num" id="cdS">۰۰</span><span class="cd-label">ثانیه</span></div>
+            </div>
+          </div>
+          <div class="offer-head-side">
+            <a class="offer-link" href="sale.html">مشاهده همه</a>
+            <button class="sc-btn" data-dir="prev" type="button" aria-label="موارد قبلی"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+            <button class="sc-btn" data-dir="next" type="button" aria-label="موارد بعدی"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+          </div>
+        </div>
+        <div class="offer-scroller"></div>
+      </div>
+    </section>
+
+    <!-- بنرها -->
+    <div class="container strip-wrap">
+      <div class="hero">
+        <div class="banner banner-lg wipe">
+          <img src="https://images.pexels.com/photos/1579933/pexels-photo-1579933.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1400&h=760" alt="زن با پالتو قرمز و شال در خیابان پاییزی" loading="lazy">
+          <div class="banner-content">
+            <h2 class="b-title">پالتوی قرمز،<br>قهرمان این فصل</h2>
+            <p class="b-desc">پارچهٔ پشمی، آستر کامل و رنگی که از دور دیده می‌شود.</p>
+            <div class="b-actions">
+              <a class="btn btn-white" href="shop.html?q=پالتو">خرید پالتو</a>
+              <a class="btn btn-ghost-white" href="collection-details.html?id=autumn">کالکشن پاییزه</a>
+            </div>
+          </div>
+        </div>
+        <div class="hero-side">
+          <a class="banner banner-sm wipe" style="--i:1" href="shop.html?cat=men">
+            <img src="https://images.pexels.com/photos/6764019/pexels-photo-6764019.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=800&h=460" alt="مرد با کت جین یقه‌دار در استودیو" loading="lazy">
+            <div class="banner-content"><h2 class="b-title b-title-sm">دنیم مردانه</h2></div>
+          </a>
+          <a class="banner banner-sm wipe" style="--i:2" href="shop.html?cat=women">
+            <img src="https://images.pexels.com/photos/19220726/pexels-photo-19220726.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=800&h=460" alt="زن با تیشرت صورتی و شلوار جین" loading="lazy">
+            <div class="banner-content"><h2 class="b-title b-title-sm">کژوال زنانه</h2></div>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- کادر ۲: موردعلاقه‌ترین‌ها -->
+    <section class="container strip-wrap" aria-labelledby="stLoved">
+      <div class="offer-strip strip strip-tone strip-loved" data-strip="loved">
+        <div class="offer-head">
+          <div class="offer-title-wrap">
+            <h2 class="offer-title" id="stLoved">
+              <svg class="ic-beat" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 20.4 4.2 13a4.7 4.7 0 0 1 6.6-6.7l1.2 1.2 1.2-1.2a4.7 4.7 0 0 1 6.6 6.7L12 20.4Z"/></svg>
+              موردعلاقه‌ترین‌ها
+            </h2>
+            <p class="strip-note">بیشترین قلب را گرفته‌اند؛ شما هم قلب خودتان را اضافه کنید.</p>
+          </div>
+          <div class="offer-head-side">
+            <a class="offer-link" href="shop.html?sort=loved">مشاهده همه</a>
+            <button class="sc-btn" data-dir="prev" type="button" aria-label="موارد قبلی"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+            <button class="sc-btn" data-dir="next" type="button" aria-label="موارد بعدی"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+          </div>
+        </div>
+        <div class="offer-scroller"></div>
+      </div>
+    </section>
+
+    <!-- کادر ۳: پرفروش‌ترین‌ها با رتبه -->
+    <section class="container strip-wrap" aria-labelledby="stBest">
+      <div class="offer-strip strip strip-tone strip-best" data-strip="best">
+        <div class="offer-head">
+          <div class="offer-title-wrap">
+            <h2 class="offer-title" id="stBest">
+              <svg class="ic-pop" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 7.5 7.6 11 12 4l4.4 7L21 7.5 19.2 18H4.8L3 7.5ZM5 19.5h14V21H5z"/></svg>
+              پرفروش‌ترین‌ها
+            </h2>
+            <p class="strip-note">هشت انتخاب اول خریداران لادینو، به ترتیب.</p>
+          </div>
+          <div class="offer-head-side">
+            <a class="offer-link" href="best-sellers.html">مشاهده همه</a>
+            <button class="sc-btn" data-dir="prev" type="button" aria-label="موارد قبلی"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+            <button class="sc-btn" data-dir="next" type="button" aria-label="موارد بعدی"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+          </div>
+        </div>
+        <div class="offer-scroller"></div>
+      </div>
+    </section>
+
+    <!-- بنرهای دوتایی -->
+    <section class="container strip-wrap" aria-label="کالکشن‌های پیشنهادی">
+      <div class="duo-banners">
+        <a class="duo-banner wipe" href="shop.html?q=بافت">
+          <img src="https://images.pexels.com/photos/36151147/pexels-photo-36151147.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=460" alt="زن با پالتو در میان برگ‌های پاییزی" loading="lazy">
+          <div class="duo-content">
+            <h3>لایه‌های گرم پاییز</h3>
+            <p>بافت‌هایی که زیر پالتو حجم اضافه نمی‌سازند</p>
+          </div>
+        </a>
+        <a class="duo-banner wipe" style="--i:2" href="shop.html?q=چرم">
+          <img src="https://images.pexels.com/photos/41222370/pexels-photo-41222370.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=460" alt="مرد با کت چرم مشکی" loading="lazy">
+          <div class="duo-content">
+            <h3>کت چرم «شب»</h3>
+            <p>آستر ساتن و زیپ‌های فلزی مات</p>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- کادر ۴: پسندیده‌ترین‌ها -->
+    <section class="container strip-wrap" aria-labelledby="stRated">
+      <div class="offer-strip strip strip-tone strip-rated" data-strip="rated">
+        <div class="offer-head">
+          <div class="offer-title-wrap">
+            <h2 class="offer-title" id="stRated">
+              <svg class="ic-spin" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2.5 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.3l-5.9 3.2 1.2-6.5L2.5 9.4l6.6-.9L12 2.5Z"/></svg>
+              پسندیده‌ترین‌ها
+            </h2>
+            <p class="strip-note">بالاترین امتیاز از نگاه کسانی که خریده و پوشیده‌اند.</p>
+          </div>
+          <div class="offer-head-side">
+            <a class="offer-link" href="shop.html?sort=rated">مشاهده همه</a>
+            <button class="sc-btn" data-dir="prev" type="button" aria-label="موارد قبلی"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+            <button class="sc-btn" data-dir="next" type="button" aria-label="موارد بعدی"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+          </div>
+        </div>
+        <div class="offer-scroller"></div>
+      </div>
+    </section>
+
+    <!-- جدیدترین‌ها -->
+    <section class="container strip-wrap" aria-labelledby="stNew">
+      <div class="section-head">
+        <h2 class="section-title display" id="stNew">تازه رسیده‌ها</h2>
+        <a class="section-link" href="new-arrivals.html">مشاهده همه
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7 7-7-7 7-7"/></svg>
+        </a>
+      </div>
+      <div class="p-grid" id="newGrid"></div>
+    </section>
+
+    <!-- کادر ۵: خوش‌قیمت‌ها -->
+    <section class="container strip-wrap" aria-labelledby="stBudget">
+      <div class="offer-strip strip strip-tone strip-budget" data-strip="budget">
+        <div class="offer-head">
+          <div class="offer-title-wrap">
+            <h2 class="offer-title" id="stBudget">
+              <svg class="ic-swing" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v4M7 9l5-3.5L17 9v11a1.5 1.5 0 0 1-1.5 1.5h-7A1.5 1.5 0 0 1 7 20V9Z"/><circle cx="12" cy="10.5" r="1.2"/></svg>
+              زیر ۱ میلیون تومان
+            </h2>
+            <p class="strip-note">از ارزان‌ترین شروع می‌شود؛ با یک لمس به سبد اضافه کنید.</p>
+          </div>
+          <div class="offer-head-side">
+            <a class="offer-link" href="shop.html?max=1000000&sort=cheap">مشاهده همه</a>
+            <button class="sc-btn" data-dir="prev" type="button" aria-label="موارد قبلی"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+            <button class="sc-btn" data-dir="next" type="button" aria-label="موارد بعدی"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+          </div>
+        </div>
+        <div class="offer-scroller"></div>
+      </div>
+    </section>
+
+    <!-- برندها -->
+    <div class="brands-band" aria-label="برندهای همکار">
+      <div class="brands-track">
+        <div class="brands-item"><span>نخ‌ریس</span><span>آرمان‌بافت</span><span>پوشا</span><span>ژین‌پوش</span><span>مه‌دوخت</span><span>تار و پود</span></div>
+        <div class="brands-item" aria-hidden="true"><span>نخ‌ریس</span><span>آرمان‌بافت</span><span>پوشا</span><span>ژین‌پوش</span><span>مه‌دوخت</span><span>تار و پود</span></div>
+      </div>
+    </div>
+
+    <!-- کادر ۶: بازدیدهای اخیر (فقط وقتی کاربر محصولی دیده باشد) -->
+    <section class="container strip-wrap" aria-labelledby="stRecent" hidden>
+      <div class="offer-strip strip strip-tone strip-recent" data-strip="recent">
+        <div class="offer-head">
+          <div class="offer-title-wrap">
+            <h2 class="offer-title" id="stRecent">
+              <svg class="ic-pop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.8-6.3M3.5 4v4.5H8M12 7.5V12l3 2"/></svg>
+              بازدیدهای اخیر شما
+            </h2>
+          </div>
+          <div class="offer-head-side">
+            <a class="offer-link" href="recently-viewed.html">مشاهده همه</a>
+            <button class="sc-btn" data-dir="prev" type="button" aria-label="موارد قبلی"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+            <button class="sc-btn" data-dir="next" type="button" aria-label="موارد بعدی"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+          </div>
+        </div>
+        <div class="offer-scroller"></div>
+      </div>
+    </section>
+
+    <!-- ویژگی‌ها -->
+    <section class="container strip-wrap" aria-label="مزیت‌های خرید از لادینو">
+      <div class="features">
+        <div class="feature">
+          <span class="feature-icon" data-icon="truck"></span>
+          <div><strong>ارسال سریع</strong><span>تحویل ۲۴ تا ۴۸ ساعته در تهران</span></div>
+        </div>
+        <div class="feature">
+          <span class="feature-icon" data-icon="return"></span>
+          <div><strong>۷ روز ضمانت بازگشت</strong><span>بازگشت یا تعویض با یک تماس</span></div>
+        </div>
+        <div class="feature">
+          <span class="feature-icon" data-icon="shield"></span>
+          <div><strong>ضمانت اصالت کالا</strong><span>همهٔ محصولات لیبل اصالت دارند</span></div>
+        </div>
+        <div class="feature">
+          <span class="feature-icon" data-icon="card"></span>
+          <div><strong>دو روش پرداخت</strong><span>درگاه بانکی یا کارت به کارت</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- خبرنامه -->
+    <section class="container strip-wrap" aria-label="عضویت در خبرنامه">
+      <div class="newsletter reveal">
+        <div>
+          <h2>از تخفیف‌های لادینو جا نمانید</h2>
+          <p>کد LADINO10 را در سبد خرید بزنید و ۱۰٪ تخفیف بگیرید؛ خبر حراج‌های بعدی را هم ایمیل می‌کنیم.</p>
+        </div>
+        <form class="newsletter-form" id="newsForm" novalidate>
+          <input type="email" placeholder="ایمیل شما" aria-label="ایمیل برای خبرنامه" autocomplete="email" required>
+          <button class="btn btn-red" type="submit">عضویت</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <script src="main.js"></script>
+</body>
+</html>

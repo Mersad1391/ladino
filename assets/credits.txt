@@ -1,0 +1,42 @@
+قالب فروشگاهی لادینو — منابع دارایی‌ها
+=======================================
+
+فونت‌ها:
+- Vazirmatn (Saber Rastikerdar) — SIL Open Font License 1.1
+  https://github.com/rastikerdar/vazirmatn
+- Lalezar (SIL Open Font License 1.1) — از Google Fonts
+  https://fonts.google.com/specimen/Lalezar
+
+تصاویر (Pexels — آزاد برای استفاده):
+- 1579933   Valeria Boltneva      (بنر اصلی / پالتو باران)
+- 7818313   Inna Mykytas          (بنر / پالتو انار)
+- 19220726  Melbin Jacob          (بنر زنانه / محصول پینک)
+- 19220718  Melbin Jacob          (محصول نیلوفر)
+- 6764019   cottonbro studio      (بنر دنیم / محصول رادین)
+- 6764728   cottonbro studio      (دستهٔ مردانه)
+- 6764725   cottonbro studio      (محصول تکاور / خیابان)
+- 5975344   Rubenstein Rebello    (محصول شهر)
+- 15369377  Luis Zambrano         (محصول رُز)
+- 37704850  Daniel & Hannah Snipes (محصول پایه)
+- 37704840  Daniel & Hannah Snipes (نمای دوم پایه)
+- 9594692   Ron Lach              (محصول مازو)
+- 36392069  Dmitriy Steinke       (محصول نارنج)
+- 41222370  Ziad Madkour          (بنر چرم / محصول شب)
+- 25643224  Victor Velasco        (نمای دوم شب)
+- 27658383  Wolrider Yurtseven    (محصول خیابان)
+- 20286714  Creative KG           (محصول ساحل)
+- 36151147  Daniil Kondrashin     (بنر پاییزه)
+- 19169281  Mâide Arslan          (درباره ما)
+- 6665272   Иван Асташкин         (محصول مهتاب)
+- 7760233   cottonbro studio      (محصول گندم)
+- 12421124  David Rado            (محصول شکوفه)
+- 28701960  Ana Maria Arroyave    (محصول شهاب)
+- 8217400   MART PRODUCTION       (محصول برف)
+- 30720840  Hans Abdallah         (محصول آفتاب)
+- 14016818  Daniil Kondrashin     (محصول ترمه)
+- 20447402  Юлия Кузина           (محصول نگین)
+- 41270821  Isah Mustapha         (محصول گام)
+- 37124614  Bhelt Morgan          (محصول شعله)
+
+گرافیک اختصاصی قالب:
+- assets/logo.svg و assets/pattern.svg
