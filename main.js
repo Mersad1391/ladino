@@ -2547,6 +2547,26 @@
       </a>`;
     }).join('');
 
+    /* میله به اندازهٔ کل مسیر اسکرول کشیده می‌شود تا همهٔ پوسترها — حتی آن‌هایی که با اسکرول وارد می‌شوند — روی میله آویزان باشند */
+    let railBar = $('.rail-bar', track);
+    if (!railBar) { /* innerHTML بالا میلهٔ داخل ترک را پاک کرده؛ دوباره می‌سازیم */
+      railBar = document.createElement('div');
+      railBar.className = 'rail-bar';
+      railBar.setAttribute('aria-hidden', 'true');
+      track.prepend(railBar);
+    }
+    const sizeRailBar = () => {
+      if (!railBar) return;
+      const railItems = $$('.rail-item', track);
+      if (!railItems.length || !railItems[0].offsetWidth) return;
+      const minLeft = Math.min(...railItems.map(el => el.offsetLeft));
+      const maxRight = Math.max(...railItems.map(el => el.offsetLeft + el.offsetWidth));
+      railBar.style.left = Math.max(0, minLeft - 24) + 'px';
+      railBar.style.width = (maxRight - minLeft + 48) + 'px';
+    };
+    sizeRailBar();
+    window.addEventListener('resize', sizeRailBar);
+
     const push = (dir) => track.scrollBy({ left: dir * track.clientWidth * .55, behavior: calmMotion ? 'auto' : 'smooth' });
     const railPrev = $('#railPrev'), railNext = $('#railNext');
     if (railPrev) railPrev.addEventListener('click', () => push(1));
