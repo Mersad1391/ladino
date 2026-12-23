@@ -12,6 +12,17 @@
   <link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Vazirmatn:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/fonts.css">
   <link rel="stylesheet" href="style.css">
+  <link rel="canonical" href="https://ladino.shop/shop.html">
+  <meta property="og:title" content="فروشگاه | لادینو">
+  <meta property="og:description" content="فروشگاه لادینو؛ خرید آنلاین پوشاک مردانه، زنانه، ست و ورزشی با فیلتر و مرتب‌سازی.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fa_IR">
+  <meta property="og:site_name" content="لادینو">
+  <meta property="og:url" content="https://ladino.shop/shop.html">
+  <meta property="og:image" content="https://ladino.shop/assets/logo.svg">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="فروشگاه | لادینو">
+  <meta name="twitter:description" content="فروشگاه لادینو؛ خرید آنلاین پوشاک مردانه، زنانه، ست و ورزشی با فیلتر و مرتب‌سازی.">
 </head>
 <body data-page="shop">
 
@@ -124,6 +135,21 @@
         </label>
       </div>
 
+
+      <div class="filter-card">
+        <h3 class="filter-title">برند</h3>
+        <label class="check-row"><input type="checkbox" data-brand-check value="نخ‌ریس"><span class="check-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg></span>نخ‌ریس<span class="check-count"></span></label>
+        <label class="check-row"><input type="checkbox" data-brand-check value="آرمان‌بافت"><span class="check-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg></span>آرمان‌بافت<span class="check-count"></span></label>
+        <label class="check-row"><input type="checkbox" data-brand-check value="پوشا"><span class="check-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg></span>پوشا<span class="check-count"></span></label>
+        <label class="check-row"><input type="checkbox" data-brand-check value="ژین‌پوش"><span class="check-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg></span>ژین‌پوش<span class="check-count"></span></label>
+        <label class="check-row"><input type="checkbox" data-brand-check value="مه‌دوخت"><span class="check-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg></span>مه‌دوخت<span class="check-count"></span></label>
+        <label class="check-row"><input type="checkbox" data-brand-check value="تار و پود"><span class="check-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg></span>تار و پود<span class="check-count"></span></label>
+        <label class="check-row" style="margin-top:.55rem;border-top:1px dashed var(--line);padding-top:.7rem">
+          <input type="checkbox" id="stockCheck"><span class="check-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg></span>
+          <span style="font-weight:800">فقط کالاهای موجود</span>
+        </label>
+      </div>
+
       <div class="filter-card">
         <h3 class="filter-title">سایز</h3>
         <div class="chips">
@@ -165,7 +191,7 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
             فیلترها
           </button>
-          <input type="search" id="shopSearch" placeholder="جستجو در نتایج…" aria-label="جستجو در نتایج" style="border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:.5rem .9rem;font-size:.83rem;outline:none;min-width:190px">
+          <input type="search" id="shopSearch" class="shop-search-input" placeholder="جستجو در نتایج…" aria-label="جستجو در نتایج">
           <span class="result-count" id="resultCount"></span>
         </div>
         <div class="toolbar-side">
@@ -236,7 +262,7 @@
       </div>
       <div class="trust-row" aria-label="نشان‌های اعتماد">
         <span class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 4 5.5v6c0 5 3.4 8.6 8 10.5 4.6-1.9 8-5.5 8-10.5v-6L12 2Z"/><path d="m8.5 12 2.5 2.5 4.5-4.5"/></svg>نماد اعتماد الکترونیکی</span>
-        <span class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6 15h4"/></svg>درگاه پرداخت امن</span>
+        <span class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6 15h4"/></svg>پرداخت نمایشی (بدون تراکنش واقعی)</span>
         <span class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 6h13v11h-13zM14.5 10h4l3 3v4h-7z"/><circle cx="6" cy="18.5" r="1.8"/><circle cx="18" cy="18.5" r="1.8"/></svg>ارسال به سراسر ایران</span>
         <span class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5"/></svg>۷ روز ضمانت بازگشت</span>
       </div>

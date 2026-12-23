@@ -170,13 +170,13 @@
             <span>ارسال رایگان برای خرید بالای <b>۱٬۵۰۰٬۰۰۰ تومان</b></span>
             <span>حراج پاییزه تا <b>۴۰٪ تخفیف</b></span>
             <span>۷ روز ضمانت بازگشت کالا</span>
-            <span>پرداخت امن با درگاه بانکی</span>
+            <span>قالب نمایشی؛ پرداخت واقعی انجام نمی‌شود</span>
           </div>
           <div class="topbar-item" aria-hidden="true">
             <span>ارسال رایگان برای خرید بالای <b>۱٬۵۰۰٬۰۰۰ تومان</b></span>
             <span>حراج پاییزه تا <b>۴۰٪ تخفیف</b></span>
             <span>۷ روز ضمانت بازگشت کالا</span>
-            <span>پرداخت امن با درگاه بانکی</span>
+            <span>قالب نمایشی؛ پرداخت واقعی انجام نمی‌شود</span>
           </div>
         </div>
       </div>
@@ -326,14 +326,14 @@
   const qs = (key) => new URLSearchParams(location.search).get(key);
 
   /* جستجو با «ی» و «ک» عربی و با یا بدون نیم‌فاصله هم نتیجه می‌دهد */
-  const norm = (s) => String(s).replace(/ي/g, 'ی').replace(/ك/g, 'ک').replace(/\u200c/g, '').trim();
+  const norm = (s) => String(s).replace(/ي/g, 'ی').replace(/ك/g, 'ک').replace(/ة/g, 'ه').replace(/ى/g, 'ی').replace(/[ً-ٰٟ]/g, '').replace(/\u200c/g, '').replace(/\s+/g, ' ').trim();
   const matchesQuery = (p, q) => norm(`${p.name} ${p.brand || ''} ${CATS[p.cat]}`).includes(norm(q));
 
   /* صفحه‌کلید فارسی رقم فارسی می‌فرستد؛ پیش از اعتبارسنجی به رقم لاتین تبدیل می‌شود */
   const toLatinDigits = (s) => s.replace(/[۰-۹]/g, d => d.charCodeAt(0) - 1776).replace(/[٠-٩]/g, d => d.charCodeAt(0) - 1632);
   document.addEventListener('input', (e) => {
     const el = e.target;
-    if (!el.matches || !el.matches('input[type="tel"], input[type="email"], input[inputmode="numeric"], #coCard, #coExp, #trackCode, #otCode, #epPhone')) return;
+    if (!el.matches || !el.matches('input[type="tel"], input[type="email"], input[inputmode="numeric"], #trackCode, #otCode, #epPhone')) return;
     const value = toLatinDigits(el.value);
     if (value === el.value) return;
     const pos = el.selectionStart;
@@ -348,8 +348,20 @@
     NOOR20:   { type: 'pct', value: 20, max: 600000, label: '۲۰٪ تخفیف (حداکثر ۶۰۰٬۰۰۰ تومان)' },
     WELCOME:  { type: 'fixed', value: 150000, label: '۱۵۰٬۰۰۰ تومان تخفیف خوش‌آمدگویی' }
   };
-  function getCoupon() { try { return JSON.parse(localStorage.getItem(COUPON_KEY)); } catch (e) { return null; } }
-  function setCoupon(code) { try { localStorage.setItem(COUPON_KEY, JSON.stringify(code)); } catch (e) {} }
+  /* ثابت‌های ارسال و سقف تعداد — تنها منبع محاسبه در سبد و تسویه */
+  const SHIP_FREE_THRESHOLD = 1500000;
+  const SHIP_PRICE = 45000;
+  const MAX_QTY = 99;
+  function getCoupon() {
+    const v = safeGet(COUPON_KEY, null);
+    const code = typeof v === 'string' ? v.trim().toUpperCase() : '';
+    return COUPONS[code] ? code : null;
+  }
+  function setCoupon(code) {
+    const c = typeof code === 'string' ? code.trim().toUpperCase() : '';
+    if (!COUPONS[c]) return false;
+    return safeSet(COUPON_KEY, c);
+  }
   function clearCoupon() { try { localStorage.removeItem(COUPON_KEY); } catch (e) {} }
   function couponDiscount(code, sub) {
     const c = COUPONS[code];
@@ -393,6 +405,21 @@
   /* تعداد پسند نمونه برای کادر «موردعلاقه‌ترین‌ها» و مرتب‌سازی فروشگاه */
   const LIKES = { p1: 286, p2: 241, p3: 74, p4: 132, p5: 118, p6: 59, p7: 305, p8: 97, p9: 388, p10: 451, p11: 342, p12: 66, p13: 154, p14: 41, p15: 412, p16: 203, p17: 327, p18: 296, p19: 128, p20: 83, p21: 264, p22: 219, p23: 147, p24: 278 };
   PRODUCTS.forEach(p => { p.likes = LIKES[p.id] || 0; });
+  /* برند، کالکشن و موجودی نمایشی — در ابتدای فایل مقداردهی می‌شوند تا فیلتر فروشگاه و کارت‌ها از ابتدا به آن دسترسی داشته باشند */
+  const BRANDS = ['نخ‌ریس', 'آرمان‌بافت', 'پوشا', 'ژین‌پوش', 'مه‌دوخت', 'تار و پود'];
+  const COLLECTIONS = [
+    { id: 'autumn', name: 'پاییزه ۱۴۰۴', desc: 'پالتوهای گرم، رنگ‌های خاکی و بافت‌های پشمی', img: PX(1579933, 900, 600) },
+    { id: 'denim', name: 'دنیم خیابانی', desc: 'جین‌های شست‌شور و کت‌های ماندگار برای هر روز', img: PX(6764019, 900, 600) },
+    { id: 'essential', name: 'پایه‌های کمد', desc: 'تیشرت‌ها و ست‌های ساده‌ای که همیشه کار می‌کنند', img: PX(37704850, 900, 600) },
+    { id: 'night', name: 'شب و چرم', desc: 'کت‌های چرم و استایل‌های رسمی با جزئیات ظریف', img: PX(41222370, 900, 600) }
+  ];
+  PRODUCTS.forEach((p, i) => {
+    p.brand = BRANDS[i % BRANDS.length];
+    p.collection = COLLECTIONS[i % COLLECTIONS.length].id;
+    p.stock = (i % 7 === 6) ? 0 : 5 + (i * 3) % 20;
+    /* فقط تصاویر واقعی همین محصول؛ هرگز شناسهٔ ترتیبی Pexels ساخته نمی‌شود */
+    p.images = [...new Set([p.img, p.img2])];
+  });
   const byId = (id) => PRODUCTS.find(p => p.id === id) || PRODUCTS[0];
 
   /* ---------- اعلان (Toast) ---------- */
@@ -412,6 +439,9 @@
   /* ---------- علاقه‌مندی‌ها (Wishlist) ---------- */
   const USER_KEY = 'ladino-user-v1';
   const ORDERS_KEY = 'ladino-orders-v1';
+  /* ⚠ DEMO ONLY — DJB2 یک هش رمز عبور امن نیست و هرگز نباید برای حساب واقعی استفاده شود.
+     این تابع فقط برای شبیه‌سازی محلی ورود/ثبت‌نام در قالب استاتیک است؛
+     در فروشگاه واقعی رمز عبور باید سمت سرور با Argon2id/bcrypt ذخیره شود. */
   function hashPass(str) {
     let h = 5381;
     for (let i = 0; i < str.length; i++) h = ((h << 5) + h + str.charCodeAt(i)) >>> 0;
@@ -421,14 +451,37 @@
     try { const v = JSON.parse(localStorage.getItem(key)); return v === null ? fallback : v; }
     catch (e) { try { localStorage.removeItem(key); } catch (x) {} return fallback; }
   }
+  function safeSet(key, value) {
+    try { localStorage.setItem(key, JSON.stringify(value)); return true; }
+    catch (e) { console.warn('[LADINO] ذخیره‌سازی محلی ممکن نشد:', key, e); return false; }
+  }
   function getUser() {
     const u = safeGet(USER_KEY, null);
-    return u && typeof u === 'object' && u.name ? u : null;
+    return u && typeof u === 'object' && typeof u.name === 'string' && u.name.trim() && typeof u.email === 'string' && u.email.includes('@') ? { name: u.name, email: u.email, phone: typeof u.phone === 'string' ? u.phone : '' } : null;
   }
-  function setUser(u) { try { localStorage.setItem(USER_KEY, JSON.stringify(u)); } catch (e) {} syncAccountUI(); }
+  function setUser(u) { safeSet(USER_KEY, u); syncAccountUI(); }
   function logout() { try { localStorage.removeItem(USER_KEY); } catch (e) {} toast('از حساب کاربری خارج شدید'); location.href = 'index.html'; }
   function getOrders() {
-    try { const v = JSON.parse(localStorage.getItem(ORDERS_KEY)); return Array.isArray(v) ? v : []; } catch (e) { return []; }
+    const v = safeGet(ORDERS_KEY, []);
+    if (!Array.isArray(v)) return [];
+    return v.filter(o => o && typeof o === 'object' && typeof o.code === 'string' && o.code && Number.isFinite(Number(o.total)))
+      .map(o => ({
+        code: o.code,
+        date: typeof o.date === 'string' ? o.date : '',
+        count: Math.max(0, parseInt(o.count, 10) || 0),
+        total: Number(o.total),
+        status: typeof o.status === 'string' && o.status ? o.status : 'سفارش نمایشی ثبت شد',
+        demo: o.demo !== false,
+        paid: o.paid === true,
+        items: Array.isArray(o.items) ? o.items.filter(i => i && typeof i.id === 'string').map(i => ({
+          id: i.id,
+          name: typeof i.name === 'string' ? i.name : 'کالا',
+          size: typeof i.size === 'string' ? i.size : '',
+          color: typeof i.color === 'string' ? i.color : '',
+          qty: Math.min(MAX_QTY, Math.max(1, parseInt(i.qty, 10) || 1)),
+          price: Number(i.price) || 0
+        })) : []
+      }));
   }
   function syncAccountUI() {
     const u = getUser();
@@ -443,10 +496,12 @@
 
   const WISH_KEY = 'ladino-wish-v1';
   function getWish() {
-    try { const v = JSON.parse(localStorage.getItem(WISH_KEY)); return Array.isArray(v) ? v : []; } catch (e) { return []; }
+    const v = safeGet(WISH_KEY, []);
+    if (!Array.isArray(v)) return [];
+    return [...new Set(v.filter(id => typeof id === 'string' && PRODUCTS.some(p => p.id === id)))];
   }
   function saveWish(list) {
-    try { localStorage.setItem(WISH_KEY, JSON.stringify(list)); } catch (e) {}
+    safeSet(WISH_KEY, [...new Set(list)]);
     updateWishBadge(true);
   }
   function toggleWish(id) {
@@ -483,24 +538,66 @@
 
   /* ---------- سبد خرید ---------- */
   const CART_KEY = 'ladino-cart-v1';
-  function getCart() {
-    try { return JSON.parse(localStorage.getItem(CART_KEY)) || []; } catch (e) { return []; }
+  function findProduct(id) { return PRODUCTS.find(p => p.id === id) || null; }
+  /* پاک‌سازی سبد بازیابی‌شده از Storage: فقط محصول معتبر، تعداد صحیح و سایز/رنگ موجود نگه داشته می‌شود */
+  function sanitizeCart(raw) {
+    if (!Array.isArray(raw)) return [];
+    const merged = [];
+    const indexByKey = new Map();
+    raw.forEach(item => {
+      if (!item || typeof item !== 'object') return;
+      const prod = findProduct(item.id);
+      if (!prod) return;
+      let qty = parseInt(item.qty, 10);
+      if (!Number.isFinite(qty) || qty < 1) return;
+      qty = Math.min(MAX_QTY, qty);
+      const size = prod.sizes.includes(item.size) ? item.size : prod.sizes[0];
+      const color = prod.colors.some(c => c[0] === item.color) ? item.color : prod.colors[0][0];
+      const key = `${prod.id}|${size}|${color}`;
+      if (indexByKey.has(key)) {
+        const cur = merged[indexByKey.get(key)];
+        cur.qty = Math.min(MAX_QTY, cur.qty + qty);
+      } else {
+        indexByKey.set(key, merged.length);
+        merged.push({ id: prod.id, qty, size, color });
+      }
+    });
+    return merged;
   }
+  function getCart() { return sanitizeCart(safeGet(CART_KEY, [])); }
   function saveCart(items) {
-    try { localStorage.setItem(CART_KEY, JSON.stringify(items)); } catch (e) {}
+    if (!safeSet(CART_KEY, sanitizeCart(items))) toast('ذخیرهٔ سبد در مرورگر ممکن نشد؛ فضای ذخیره‌سازی را بررسی کنید');
     updateCartBadge(true);
     document.dispatchEvent(new CustomEvent('ladino:cart'));
   }
+  /* همگام‌سازی بین تب‌های باز: تغییر سبد/علاقه‌مندی در تبی دیگر در این تب هم دیده می‌شود */
+  window.addEventListener('storage', (e) => {
+    if (e.key === CART_KEY) {
+      updateCartBadge(false);
+      if (PAGE === 'checkout') location.reload();
+      else document.dispatchEvent(new CustomEvent('ladino:cart'));
+    } else if (e.key === WISH_KEY) {
+      updateWishBadge(false);
+    } else if (e.key === 'ladino-compare-v1') {
+      document.dispatchEvent(new CustomEvent('ladino:compare'));
+    }
+  });
   function addToCart(id, qty = 1, size = null, color = null) {
-    const product = byId(id);
+    const product = findProduct(id);
+    if (!product) { toast('این محصول یافت نشد'); return; }
     if (product.stock === 0) { toast('این محصول فعلاً ناموجود است'); return; }
+    qty = parseInt(qty, 10);
+    if (!Number.isFinite(qty) || qty < 1) qty = 1;
+    qty = Math.min(MAX_QTY, qty);
     /* افزودن سریع و افزودن از صفحهٔ محصول باید یک ردیف سبد بسازند */
-    size = size || product.sizes[0];
-    color = color || product.colors[0][0];
+    if (!product.sizes.includes(size)) size = product.sizes[0];
+    if (!product.colors.some(c => c[0] === color)) color = product.colors[0][0];
     const items = getCart();
     const found = items.find(i => i.id === id && i.size === size && i.color === color);
-    if (found) found.qty += qty;
-    else items.push({ id, qty, size, color });
+    if (found) {
+      if (found.qty >= MAX_QTY) { toast('حداکثر تعداد مجاز برای این کالا رسیده است'); return; }
+      found.qty = Math.min(MAX_QTY, found.qty + qty);
+    } else items.push({ id, qty, size, color });
     saveCart(items);
     toast('به سبد خرید اضافه شد');
   }
@@ -519,19 +616,19 @@
       : p.badge === 'new' ? '<span class="p-flag p-flag-new">جدید</span>' : '';
     return `
       <article class="p-card reveal">
-        <a class="p-media" href="product.html?id=${p.id}" aria-label="${p.name}">
-          <img class="p-img" src="${p.img}" alt="${p.name}" loading="lazy">
-          ${p.img2 !== p.img ? `<img class="p-img p-img-hover" src="${p.img2}" alt="" loading="lazy" aria-hidden="true">` : ''}
+        <a class="p-media" href="product.html?id=${p.id}" aria-label="${esc(p.name)}">
+          <img class="p-img" src="${p.img}" alt="${esc(p.name)}" width="700" height="720" decoding="async" loading="lazy">
+          ${p.img2 !== p.img ? `<img class="p-img p-img-hover" src="${p.img2}" alt="" width="700" height="720" decoding="async" loading="lazy" aria-hidden="true">` : ''}
           ${flag}
           <button class="wish-btn ${getWish().includes(p.id) ? 'is-active' : ''}" type="button" data-wish="${p.id}" aria-label="افزودن به علاقه‌مندی‌ها" aria-pressed="${getWish().includes(p.id)}">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.4 4.2 13a4.7 4.7 0 0 1 6.6-6.7l1.2 1.2 1.2-1.2a4.7 4.7 0 0 1 6.6 6.7L12 20.4Z"/></svg>
           </button>
         </a>
         <div class="p-body">
-          <h3 class="p-name"><a href="product.html?id=${p.id}">${p.name}</a></h3>
+          <h3 class="p-name"><a href="product.html?id=${p.id}">${esc(p.name)}</a></h3>
           <div class="p-rate">${starsHTML(p.rate)}<b>${p.rate.toLocaleString('fa-IR')}</b><span>(${faNum(p.votes)} نظر)</span></div>
           <div class="p-buy">
-            <button class="p-add" data-add="${p.id}" aria-label="افزودن ${p.name} به سبد خرید">
+            <button type="button" class="p-add" data-add="${p.id}" aria-label="افزودن ${esc(p.name)} به سبد خرید">
               ${svg('cart')}
             </button>
             <div class="p-pricecol">
@@ -698,10 +795,15 @@
     const priceLabel = $('#priceLabel');
     const MAX_PRICE = 6000000;
 
-    /* شمارش دسته‌ها */
+    /* شمارش دسته‌ها و برندها */
     $$('[data-cat-check]').forEach(chk => {
       const n = PRODUCTS.filter(p => p.cat === chk.value).length;
       const cnt = chk.closest('.check-row').querySelector('.check-count');
+      if (cnt) cnt.textContent = faNum(n);
+    });
+    $$('[data-brand-check]').forEach(chk => {
+      const n = PRODUCTS.filter(p => p.brand === chk.value).length;
+      const cnt = chk.closest('.check-row')?.querySelector('.check-count');
       if (cnt) cnt.textContent = faNum(n);
     });
 
@@ -721,6 +823,12 @@
       const chk = $('#saleCheck');
       if (chk) chk.checked = true;
       $('#pageTitle').textContent = 'شگفت‌انگیزها · تخفیف‌دارها';
+    }
+
+    const brandParam = qs('brand');
+    if (brandParam) {
+      const chk = $(`[data-brand-check][value="${brandParam}"]`);
+      if (chk) chk.checked = true;
     }
 
     /* لینک «مشاهده همه»ی کادرهای صفحهٔ اصلی: ?sort=loved ، ?sort=rated ، ?max=1000000 */
@@ -748,6 +856,10 @@
     }
     function apply() {
       let list = PRODUCTS.filter(p => selectedCats().includes(p.cat));
+      const brands = $$('[data-brand-check]').filter(c => c.checked).map(c => c.value);
+      if (brands.length) list = list.filter(p => brands.includes(p.brand));
+      const stockChk = $('#stockCheck');
+      if (stockChk && stockChk.checked) list = list.filter(p => p.stock > 0);
       if ($('#saleCheck') && $('#saleCheck').checked) list = list.filter(p => p.old);
       if (priceRange) list = list.filter(p => p.price <= Number(priceRange.value));
       const term = (searchInput ? searchInput.value : q).trim();
@@ -761,7 +873,7 @@
       const sort = sortSel ? sortSel.value : 'popular';
       if (sort === 'cheap') list.sort((a, b) => a.price - b.price);
       else if (sort === 'expensive') list.sort((a, b) => b.price - a.price);
-      else if (sort === 'newest') list.sort((a, b) => (b.badge === 'new') - (a.badge === 'new'));
+      else if (sort === 'newest') list.sort((a, b) => ((b.badge === 'new') - (a.badge === 'new')) || (PRODUCTS.indexOf(b) - PRODUCTS.indexOf(a)));
       else if (sort === 'loved') list.sort((a, b) => b.likes - a.likes);
       else if (sort === 'rated') list.sort((a, b) => b.rate - a.rate || b.votes - a.votes);
       else list.sort((a, b) => b.votes - a.votes);
@@ -772,10 +884,13 @@
     }
 
     $$('[data-cat-check]').forEach(c => c.addEventListener('change', apply));
+    $$('[data-brand-check]').forEach(c => c.addEventListener('change', apply));
+    const stockChkEl = $('#stockCheck');
+    if (stockChkEl) stockChkEl.addEventListener('change', apply);
     const saleChk = $('#saleCheck');
     if (saleChk) saleChk.addEventListener('change', apply);
     if (sortSel) sortSel.addEventListener('change', apply);
-    if (priceRange) priceRange.addEventListener('change', apply);
+    if (priceRange) { priceRange.addEventListener('input', apply); priceRange.addEventListener('change', apply); }
     if (searchInput) {
       searchInput.addEventListener('input', apply);
       searchInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') apply(); });
@@ -783,6 +898,8 @@
     const clearBtn = $('#clearFilters');
     if (clearBtn) clearBtn.addEventListener('click', () => {
       $$('[data-cat-check]').forEach(c => { c.checked = false; });
+      $$('[data-brand-check]').forEach(c => { c.checked = false; });
+      if (stockChkEl) stockChkEl.checked = false;
       if (saleChk) saleChk.checked = false;
       if (priceRange) { priceRange.value = MAX_PRICE; priceRange.dispatchEvent(new Event('input')); }
       if (searchInput) searchInput.value = '';
@@ -907,7 +1024,7 @@
     const descEl = $('#tabDescBody');
     if (descEl) {
       descEl.innerHTML = `
-        <p>${p.desc}</p>
+        <p>${esc(p.desc)}</p>
         <h3>چرا این محصول لادینو؟</h3>
         <ul>
           <li>پارچهٔ درجه یک با کنترل کیفیت سه‌مرحله‌ای</li>
@@ -920,9 +1037,9 @@
     if (specEl) {
       specEl.innerHTML = `
         <table class="spec-table"><tbody>
-          <tr><td>دسته‌بندی</td><td>${CATS[p.cat]}</td></tr>
-          <tr><td>سایزهای موجود</td><td>${p.sizes.join(' ، ')}</td></tr>
-          <tr><td>رنگ‌های موجود</td><td>${p.colors.map(c => c[0]).join(' ، ')}</td></tr>
+          <tr><td>دسته‌بندی</td><td>${esc(CATS[p.cat])}</td></tr>
+          <tr><td>سایزهای موجود</td><td>${esc(p.sizes.join(' ، '))}</td></tr>
+          <tr><td>رنگ‌های موجود</td><td>${esc(p.colors.map(c => c[0]).join(' ، '))}</td></tr>
           <tr><td>جنس پارچه</td><td>نخ پنبهٔ مرغوب / مخلوط پلی‌استر</td></tr>
           <tr><td>کشور تولید</td><td>ایران</td></tr>
           <tr><td>گارانتی</td><td>۷ روز بازگشت کالا</td></tr>
@@ -944,8 +1061,8 @@
     const listWrap = $('#cartList');
     const summaryWrap = $('#cartSummary');
     const emptyWrap = $('#cartEmpty');
-    const FREE_SHIP = 1500000;
-    const SHIP_COST = 45000;
+    const FREE_SHIP = SHIP_FREE_THRESHOLD;
+    const SHIP_COST_VALUE = SHIP_PRICE;
 
     function render() {
       const items = getCart();
@@ -960,12 +1077,12 @@
         const cHex = (p.colors.find(c => c[0] === i.color) || p.colors[0])[1];
         return `
           <div class="cart-item">
-            <a class="ci-media" href="product.html?id=${p.id}"><img src="${p.img}" alt="${p.name}"></a>
+            <a class="ci-media" href="product.html?id=${p.id}"><img src="${p.img}" alt="${esc(p.name)}" width="104" height="104" loading="lazy"></a>
             <div class="ci-info">
-              <h3><a href="product.html?id=${p.id}">${p.name}</a></h3>
+              <h3><a href="product.html?id=${p.id}">${esc(p.name)}</a></h3>
               <div class="ci-variant">
-                <span>سایز: <b>${i.size || p.sizes[0]}</b></span>
-                <span>رنگ: <i class="v-dot" style="background:${cHex}"></i> ${i.color || p.colors[0][0]}</span>
+                <span>سایز: <b>${esc(i.size || p.sizes[0])}</b></span>
+                <span>رنگ: <i class="v-dot" style="background:${cHex}"></i> ${esc(i.color || p.colors[0][0])}</span>
               </div>
             </div>
             <div class="ci-side">
@@ -986,7 +1103,7 @@
       /* جمع‌ها */
       const subtotal = items.reduce((s, i) => s + byId(i.id).price * i.qty, 0);
       const discount = items.reduce((s, i) => { const pr = byId(i.id); return s + ((pr.old || pr.price) - pr.price) * i.qty; }, 0);
-      const shipping = subtotal >= FREE_SHIP ? 0 : SHIP_COST;
+      const shipping = subtotal >= FREE_SHIP ? 0 : SHIP_COST_VALUE;
       const code = getCoupon();
       const couponVal = couponDiscount(code, subtotal);
       $('#sumSubtotal').textContent = faPrice(subtotal) + ' تومان';
@@ -1015,11 +1132,10 @@
       const inc = e.target.closest('[data-inc]');
       const dec = e.target.closest('[data-dec]');
       const rem = e.target.closest('[data-remove]');
-      if (inc) { items[+inc.dataset.inc].qty++; saveCart(items); render(); }
+      if (inc) { const it = items[+inc.dataset.inc]; if (it && it.qty < MAX_QTY) { it.qty++; saveCart(items); render(); } else if (it) toast('حداکثر تعداد مجاز برای این کالا رسیده است'); }
       if (dec) {
         const i = +dec.dataset.dec;
-        items[i].qty--;
-        if (items[i].qty <= 0) items.splice(i, 1);
+        items[i].qty = Math.max(1, items[i].qty - 1); /* کاهش تعداد تا ۱؛ حذف فقط با دکمهٔ حذف و تأیید */
         saveCart(items); render();
       }
       if (rem) { items.splice(+rem.dataset.remove, 1); saveCart(items); render(); toast('از سبد حذف شد'); }
@@ -1098,12 +1214,16 @@
         let ok = true;
         $$('input, textarea, select', form).forEach(el => {
           if (!el.hasAttribute('required')) return;
+          const rawVal = el.value.trim();
           const valid = el.type === 'email'
-            ? /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim())
-            : el.value.trim().length >= (el.tagName === 'TEXTAREA' ? 10 : 2);
+            ? /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(rawVal)
+            : (el.type === 'tel' || el.name === 'phone')
+              ? /^09\d{9}$/.test(rawVal.replace(/\D/g, ''))
+              : rawVal.length >= (el.tagName === 'TEXTAREA' ? 10 : 2);
           const field = el.closest('.field');
           if (field) {
             field.classList.toggle('invalid', !valid);
+            el.setAttribute('aria-invalid', String(!valid));
             const err = $('.field-error', field);
             if (err) err.textContent = valid ? '' : 'لطفاً این فیلد را به‌درستی پر کنید.';
           }
@@ -1119,7 +1239,7 @@
         e.preventDefault();
         if (!check()) { toast('لطفاً فیلدهای مشخص‌شده را بررسی کنید'); return; }
         form.reset();
-        toast(form.dataset.success || 'درخواست شما ثبت شد ✦');
+        toast(form.dataset.success || 'درخواست نمایشی شما در مرورگر ثبت شد ✦');
       });
     });
   }
@@ -1151,7 +1271,7 @@
         e.preventDefault();
         if (!Object.keys(rules).map(check).every(Boolean)) { toast('لطفاً فیلدهای مشخص‌شده را بررسی کنید'); return; }
         form.reset();
-        toast('پیام شما ارسال شد؛ به‌زودی پاسخ می‌دهیم ✦');
+        toast('پیام نمایشی شما در مرورگر ثبت شد؛ ارسال واقعی انجام نمی‌شود ✦');
       });
     }
     /* آکوردئون به‌صورت سراسری در بالای فایل ثبت شده است */
@@ -1164,7 +1284,7 @@
     const v = safeGet('ladino-users-v1', []);
     return Array.isArray(v) ? v.filter(u => u && u.email && u.password) : [];
   }
-  function writeUsers(list) { try { localStorage.setItem('ladino-users-v1', JSON.stringify(list)); } catch (e) {} }
+  function writeUsers(list) { return safeSet('ladino-users-v1', list); }
   syncAccountUI();
 
   if (PAGE === 'login') {
@@ -1188,7 +1308,7 @@
         users.push({ name: 'کاربر آزمایشی لادینو', email: 'demo@ladino.shop', phone: '09120000000', password: hashPass('123456') });
         writeUsers(users);
       }
-      const user = readUsers().find(u => u.email === email && (u.password === hashPass(pass) || u.password === pass));
+      const user = readUsers().find(u => u.email === email && u.password === hashPass(pass));
       if (!user) {
         field('password', 'ایمیل یا رمز عبور اشتباه است. اگر حساب ندارید، ثبت‌نام کنید.', true);
         return;
@@ -1218,7 +1338,7 @@
       let ok = true;
       ok = setErr('name', 'نام باید حداقل ۲ کاراکتر باشد', name.length < 2) && ok;
       ok = setErr('email', 'ایمیل معتبر وارد کنید', !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) && ok;
-      ok = setErr('phone', 'شمارهٔ موبایل حداقل ۱۰ رقم باشد', phone.replace(/\D/g, '').length < 10) && ok;
+      ok = setErr('phone', 'شمارهٔ موبایل معتبر وارد کنید (۱۱ رقم، شروع با ۰۹)', !/^09\d{9}$/.test(phone.replace(/\D/g, ''))) && ok;
       ok = setErr('password', 'رمز عبور حداقل ۶ کاراکتر باشد', pass.length < 6) && ok;
       ok = setErr('password2', 'دو رمز عبور یکسان نیستند', pass !== pass2) && ok;
       if (!agree) { toast('برای ثبت‌نام باید قوانین را بپذیرید'); return; }
@@ -1256,9 +1376,9 @@
     if (wrap) wrap.innerHTML = orders.length ? orders.map(o => `
       <div class="cart-item" style="grid-template-columns:1fr auto;align-items:center">
         <div>
-          <h3 style="font-size:.95rem">سفارش ${o.code}</h3>
-          <div class="ci-variant"><span>تاریخ: ${o.date}</span><span>${faNum(o.count)} کالا</span><span>مبلغ: <b>${faPrice(o.total)} تومان</b></span></div>
-          <div class="ord-status">${svg('check')} ${o.status}</div>
+          <h3 style="font-size:.95rem">سفارش ${esc(o.code)}</h3>
+          <div class="ci-variant"><span>تاریخ: ${esc(o.date)}</span><span>${faNum(o.count)} کالا</span><span>مبلغ: <b>${faPrice(o.total)} تومان</b></span></div>
+          <div class="ord-status">${svg('check')} ${esc(o.status)}</div>
         </div>
         <a class="btn btn-outline btn-sm" href="order-tracking.html?code=${encodeURIComponent(o.code)}">پیگیری</a>
       </div>`).join('') : '<p style="color:var(--muted);font-size:.88rem">هنوز سفارشی ثبت نکرده‌اید. <a href="shop.html" style="color:var(--red);font-weight:700">به فروشگاه بروید</a></p>';
@@ -1273,7 +1393,7 @@
     const items = getCart();
     const wrap = $('#checkoutWrap');
     const empty = $('#checkoutEmpty');
-    const FREE_SHIP = 1500000, SHIP_COST = 45000;
+    const FREE_SHIP = SHIP_FREE_THRESHOLD, SHIP_COST = SHIP_PRICE;
     function calc() {
       const sub = items.reduce((s, i) => s + byId(i.id).price * i.qty, 0);
       const disc = items.reduce((s, i) => { const p = byId(i.id); return s + ((p.old || p.price) - p.price) * i.qty; }, 0);
@@ -1290,7 +1410,7 @@
       $('#coPhone').value = u ? u.phone : '';
       $('#coItems').innerHTML = items.map(i => {
         const p = byId(i.id);
-        return `<div class="sum-row"><span>${p.name} (${i.size || p.sizes[0]} · ${faNum(i.qty)} عدد)</span><b>${faPrice(p.price * i.qty)} تومان</b></div>`;
+        return `<div class="sum-row"><span>${esc(p.name)} (${esc(i.size || p.sizes[0])} · ${faNum(i.qty)} عدد)</span><b>${faPrice(p.price * i.qty)} تومان</b></div>`;
       }).join('');
       $('#coSub').textContent = faPrice(c.sub) + ' تومان';
       $('#coDisc').textContent = c.disc ? faPrice(c.disc) + ' تومان' : '—';
@@ -1313,8 +1433,8 @@
         if (bankBox) bankBox.style.display = isBank ? 'block' : 'none';
         $$('[data-method-card]').forEach(card => card.classList.toggle('selected', card.dataset.methodCard === method));
         if (notify) toast(isBank
-          ? 'روش کارت به کارت انتخاب شد؛ مبلغ را به شمارهٔ کارت لادینو واریز و سپس سفارش را ثبت کنید'
-          : 'پرداخت از طریق درگاه امن بانکی انتخاب شد');
+          ? 'روش کارت‌به‌کارت (نمایشی) انتخاب شد؛ در فروشگاه واقعی مبلغ را واریز کنید'
+          : 'پرداخت آنلاین در این قالب فعال نیست؛ سفارش فقط به‌صورت نمایشی ثبت می‌شود');
       }
       $$('input[name="method"]').forEach(radio => radio.addEventListener('change', () => {
         if (radio.checked) setMethod(radio.value, true);
@@ -1325,9 +1445,9 @@
       }));
       const copyBtn = $('#copyBankCard');
       if (copyBtn) copyBtn.addEventListener('click', () => {
-        const num = '6037 9999 8888 1234';
+        const num = '6037-****-****-1234';
         if (navigator.clipboard) navigator.clipboard.writeText(num).catch(() => {});
-        toast('شمارهٔ کارت لادینو کپی شد');
+        toast('شمارهٔ کارت نمایشی لادینو کپی شد');
       });
       setMethod('gateway', false);
 
@@ -1343,15 +1463,18 @@
         };
         let ok = true;
         ok = bad('name', 'نام گیرنده را وارد کنید', form.elements.name.value.trim().length < 2) && ok;
-        ok = bad('phone', 'شمارهٔ موبایل معتبر وارد کنید', form.elements.phone.value.replace(/\D/g, '').length < 10) && ok;
-        ok = bad('address', 'آدرس کامل تحویل را وارد کنید', form.elements.address.value.trim().length < 10) && ok;
-        if (method === 'gateway') ok = bad('card', 'شمارهٔ کارت ۱۶ رقمی وارد کنید', form.elements.card.value.replace(/\D/g, '').length !== 16) && ok;
+        ok = bad('phone', 'شمارهٔ موبایل معتبر وارد کنید (۱۱ رقم، شروع با ۰۹)', !/^09\d{9}$/.test(form.elements.phone.value.replace(/\D/g, ''))) && ok;
+        ok = bad('email', 'ایمیل واردشده معتبر نیست', form.elements.email.value.trim() !== '' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.elements.email.value.trim())) && ok;
+        ok = bad('address', 'آدرس کامل تحویل را وارد کنید (حداقل ۱۰ کاراکتر)', form.elements.address.value.trim().length < 10) && ok;
+        /* پرداخت واقعی در قالب استاتیک وجود ندارد؛ هیچ شماره‌کارت، تاریخ انقضا یا CVV دریافت/ذخیره نمی‌شود */
         if (!ok) { toast('لطفاً فیلدها را تکمیل کنید'); return; }
         const code = 'LDN-' + Math.floor(100000 + Math.random() * 900000);
         const orders = getOrders();
         orders.unshift({ code, date: new Date().toLocaleDateString('fa-IR'), count: items.reduce((s, i) => s + i.qty, 0), total: c.total,
-          status: method === 'bank' ? 'در انتظار تأیید پرداخت کارت‌به‌کارت' : 'پرداخت تأیید شد · در حال آماده‌سازی' });
-        try { localStorage.setItem(ORDERS_KEY, JSON.stringify(orders)); } catch (err) {}
+          demo: true, paid: false, method,
+          status: method === 'bank' ? 'سفارش نمایشی ثبت شد · در انتظار تأیید فرضی کارت‌به‌کارت' : 'سفارش نمایشی ثبت شد · پرداخت آنلاین انجام نشده است',
+          items: items.map(i => { const pr = byId(i.id); return { id: pr.id, name: pr.name, size: i.size, color: i.color, qty: i.qty, price: pr.price }; }) });
+        safeSet(ORDERS_KEY, orders);
         saveCart([]);
         clearCoupon();
         $('#checkoutDone').style.display = 'block';
@@ -1360,7 +1483,7 @@
         if (dt) dt.href = 'order-tracking.html?code=' + encodeURIComponent(code);
         wrap.style.display = 'none';
         window.scrollTo({ top: 0, behavior: 'smooth' });
-        toast('سفارش شما با موفقیت ثبت شد ✦');
+        toast('سفارش نمایشی شما ثبت شد؛ پرداخت واقعی انجام نشده است ✦');
       });
     }
   }
@@ -1378,19 +1501,7 @@
     const ps = (name) => svg(name === 'list' ? 'listIcon' : name);
 
     /* ---------- دادهٔ تکمیلی محصولات (برند، کالکشن، موجودی) ---------- */
-    const BRANDS = ['نخ‌ریس', 'آرمان‌بافت', 'پوشا', 'ژین‌پوش', 'مه‌دوخت', 'تار و پود'];
-    const COLLECTIONS = [
-      { id: 'autumn', name: 'پاییزه ۱۴۰۴', desc: 'پالتوهای گرم، رنگ‌های خاکی و بافت‌های پشمی', img: PX(1579933, 900, 600) },
-      { id: 'denim', name: 'دنیم خیابانی', desc: 'جین‌های شست‌شور و کت‌های ماندگار برای هر روز', img: PX(6764019, 900, 600) },
-      { id: 'essential', name: 'پایه‌های کمد', desc: 'تیشرت‌ها و ست‌های ساده‌ای که همیشه کار می‌کنند', img: PX(37704850, 900, 600) },
-      { id: 'night', name: 'شب و چرم', desc: 'کت‌های چرم و استایل‌های رسمی با جزئیات ظریف', img: PX(41222370, 900, 600) }
-    ];
-    PRODUCTS.forEach((p, i) => {
-      p.brand = BRANDS[i % BRANDS.length];
-      p.collection = COLLECTIONS[i % COLLECTIONS.length].id;
-      p.stock = (i % 7 === 6) ? 0 : 5 + (i * 3) % 20;
-      p.images = [p.img, p.img2, PX(1579933 + i, 700, 720)];
-    });
+    /* برند، کالکشن و موجودی در ابتدای فایل (کنار دادهٔ محصولات) مقداردهی شده‌اند */
 
     const getJSON = (k, d) => safeGet(k, d);
     const setJSON = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
@@ -1400,7 +1511,7 @@
     /* ---------- مقایسه و مشاهده‌شدهٔ اخیر ---------- */
     const COMPARE_KEY = 'ladino-compare-v1';
     const RECENT_KEY = 'ladino-recent-v1';
-    const getCompare = () => { const v = getJSON(COMPARE_KEY, []); return Array.isArray(v) ? v.slice(0, 4) : []; };
+    const getCompare = () => { const v = getJSON(COMPARE_KEY, []); return Array.isArray(v) ? [...new Set(v.filter(id => typeof id === 'string' && findProduct(id)))].slice(0, 4) : []; };
     const saveCompare = (v) => { setJSON(COMPARE_KEY, v.slice(0, 4)); renderCompareBar(); };
     const toggleCompare = (id) => {
       const list = getCompare();
@@ -1486,7 +1597,7 @@
           const matches = PRODUCTS.filter(p => matchesQuery(p, q)).slice(0, 5);
           dd.innerHTML = `<div class="ss-head">پیشنهادهای لادینو</div>` +
             (matches.length ? matches.map(p => `<button class="ss-item" type="button" data-go="product.html?id=${p.id}">
-              <img src="${p.img}" alt=""><span>${p.name}</span><b>${faPrice(p.price)}</b></button>`).join('')
+              <img src="${p.img}" alt=""><span>${esc(p.name)}</span><b>${faPrice(p.price)}</b></button>`).join('')
               : `<div class="ss-head">محصولی با این عنوان یافت نشد؛ جستجوی کامل را ببینید.</div>`) +
             `<button class="ss-item" type="button" data-go="search.html?q=${encodeURIComponent(q)}"><span>مشاهدهٔ همهٔ نتایج برای «${esc(q)}»</span>${ps('arrow')}</button>`;
           dd.classList.add('show');
@@ -1562,7 +1673,7 @@
           const body = $('#msBody', ms);
           if (q.length < 2) return;
           body.innerHTML = PRODUCTS.filter(p => matchesQuery(p, q)).slice(0, 6)
-            .map(p => `<button class="ss-item" type="button" data-go="product.html?id=${p.id}"><img src="${p.img}" alt=""><span>${p.name}</span><b>${faPrice(p.price)}</b></button>`).join('') +
+            .map(p => `<button class="ss-item" type="button" data-go="product.html?id=${p.id}"><img src="${p.img}" alt=""><span>${esc(p.name)}</span><b>${faPrice(p.price)}</b></button>`).join('') +
             `<button class="ss-item" type="button" data-go="search.html?q=${encodeURIComponent(q)}"><span>همهٔ نتایج</span>${ps('arrow')}</button>`;
         });
         $('#msInput', ms).addEventListener('keydown', (e) => {
@@ -1624,15 +1735,15 @@
       $('#qvImg').src = p.img; $('#qvImg').alt = p.name;
       const off = discountOf(p);
       $('#qvBody').innerHTML = `
-        <span class="eyebrow">${CATS[p.cat]} · ${p.brand}</span>
-        <h3>${p.name}</h3>
+        <span class="eyebrow">${esc(CATS[p.cat])} · ${esc(p.brand || '')}</span>
+        <h3>${esc(p.name)}</h3>
         <div class="p-rate">${starsHTML(p.rate)}<b>${p.rate.toLocaleString('fa-IR')}</b><span>(${faNum(p.votes)} نظر)</span></div>
         <div class="price-row" style="display:flex;align-items:center;gap:.6rem">
           <span class="price-now" style="font-size:1.35rem">${faPrice(p.price)} <small>تومان</small></span>
           ${p.old ? `<del class="price-old">${faPrice(p.old)}</del><span class="p-off">${faPercent(off)}</span>` : ''}
         </div>
-        <p style="font-size:.86rem;color:var(--ink-2)">${p.desc}</p>
-        <div class="p-colors">${p.colors.map(c => `<i style="background:${c[1]};width:20px;height:20px" title="${c[0]}"></i>`).join('')}</div>
+        <p style="font-size:.86rem;color:var(--ink-2)">${esc(p.desc)}</p>
+        <div class="p-colors">${p.colors.map(c => `<i style="background:${c[1]};width:20px;height:20px" title="${esc(c[0])}"></i>`).join('')}</div>
         <div style="display:flex;gap:.6rem;flex-wrap:wrap">
           <button class="btn btn-red" type="button" id="qvAdd">افزودن به سبد</button>
           <a class="btn btn-outline" href="product.html?id=${p.id}">مشاهدهٔ جزئیات کامل</a>
@@ -1654,7 +1765,7 @@
       }
       body.innerHTML = items.map((i, idx) => {
         const p = byId(i.id);
-        return `<div class="mini-item"><img src="${p.img}" alt=""><div><strong>${p.name}</strong><small>${i.size || p.sizes[0]} · ${faNum(i.qty)} عدد</small></div><div style="display:grid;justify-items:end;gap:.25rem"><b>${faPrice(p.price * i.qty)}</b><button class="ci-remove" type="button" data-mini-remove="${idx}">${ps('trash')}</button></div></div>`;
+        return `<div class="mini-item"><img src="${p.img}" alt="${esc(p.name)}"><div><strong>${esc(p.name)}</strong><small>${esc(i.size || p.sizes[0])} · ${faNum(i.qty)} عدد</small></div><div style="display:grid;justify-items:end;gap:.25rem"><b>${faPrice(p.price * i.qty)}</b><button class="ci-remove" type="button" data-mini-remove="${idx}">${ps('trash')}</button></div></div>`;
       }).join('');
       const sub = items.reduce((s, i) => s + byId(i.id).price * i.qty, 0);
       foot.innerHTML = `<div class="sum-row"><span>جمع کالاها</span><b>${faPrice(sub)} تومان</b></div>
@@ -1670,7 +1781,7 @@
       $('#cmpCount').textContent = faNum(list.length);
       $('#cmpItems').innerHTML = list.map(id => {
         const p = byId(id);
-        return `<span class="compare-chip">${p.name}<button type="button" data-uncompare="${id}" aria-label="حذف مقایسه">${ps('close')}</button></span>`;
+        return `<span class="compare-chip">${esc(p.name)}<button type="button" data-uncompare="${id}" aria-label="حذف مقایسه">${ps('close')}</button></span>`;
       }).join('');
       bar.classList.toggle('show', list.length > 0);
       document.body.classList.toggle('has-compare', list.length > 0);
@@ -1696,7 +1807,7 @@
         if (body && !$('.p-colors', body)) {
           const colors = document.createElement('div');
           colors.className = 'p-colors';
-          colors.innerHTML = p.colors.map(c => `<i style="background:${c[1]}" title="${c[0]}"></i>`).join('');
+          colors.innerHTML = p.colors.map(c => `<i style="background:${c[1]}" title="${esc(c[0])}"></i>`).join('');
           const rate = $('.p-rate', body);
           if (rate) rate.after(colors);
         }
@@ -1773,6 +1884,8 @@
           const items = [];
           $$('[data-cat-check]:checked').forEach(c => items.push([c.value, CATS[c.value], () => { c.checked = false; c.dispatchEvent(new Event('change')); }]));
           if ($('#saleCheck') && $('#saleCheck').checked) items.push(['sale', 'فقط تخفیف‌دار', () => { $('#saleCheck').checked = false; $('#saleCheck').dispatchEvent(new Event('change')); }]);
+          $$('[data-brand-check]:checked').forEach(c => items.push(['brand', 'برند ' + c.value, () => { c.checked = false; c.dispatchEvent(new Event('change')); }]));
+          if ($('#stockCheck') && $('#stockCheck').checked) items.push(['stock', 'فقط موجود', () => { $('#stockCheck').checked = false; $('#stockCheck').dispatchEvent(new Event('change')); }]);
           $$('.shop-sidebar .chip.active').forEach(c => items.push(['size', 'سایز ' + c.dataset.size, () => c.click()]));
           const dot = $('.shop-sidebar .dot.active');
           if (dot) items.push(['color', 'رنگ ' + dot.dataset.color, () => dot.click()]);
@@ -1841,6 +1954,7 @@
     renderCompareBar();
     /* کارت‌های علاقه‌مندی پس از رندر دوباره، دکمه‌های مشاهده و مقایسه را می‌گیرند */
     document.addEventListener('ladino:wish', () => setTimeout(() => decorateProductCards(), 0));
+    document.addEventListener('ladino:compare', renderCompareBar);
 
     /* ---------- موتور صفحات اختصاصی جدید ---------- */
     const ROOT = $('#dynamicPage');
@@ -1848,7 +1962,7 @@
       const P = (title, crumb, bannerTitle, bannerDesc, body, opts = {}) => ({ title, crumb, bannerTitle, bannerDesc, body, ...opts });
       const gridOf = (list, limit = 48) => `<div class="p-grid">${list.slice(0, limit).map(cardHTML).join('')}</div>`;
       const panel = (title, inner, eyebrow = '') => `<section class="info-panel"><span class="eyebrow">${eyebrow}</span><h2 class="display">${title}</h2>${inner}</section>`;
-      const formBox = (title, fields, btn = 'ارسال', note = '') => `<form class="form-card" data-simple-form data-success="درخواست شما با موفقیت ثبت شد ✦" novalidate>
+      const formBox = (title, fields, btn = 'ارسال', note = '') => `<form class="form-card" data-simple-form data-success="درخواست نمایشی شما در مرورگر ثبت شد ✦" novalidate>
         <h2 class="display">${title}</h2>${note ? `<p>${note}</p>` : ''}
         ${fields.map(f => `<div class="field"><label for="${f.id}">${f.label}</label>
           <${f.tag || 'input'} id="${f.id}" name="${f.name}" ${f.tag ? '' : `type="${f.type || 'text'}"`} ${f.attr || ''} ${f.req ? 'required' : ''} placeholder="${f.ph || ''}">${f.tag ? `</${f.tag}>` : ''}
@@ -1892,9 +2006,9 @@
           `<div class="empty"><h3>هیچ محصولی مطابقت نداشت</h3><p>فیلترها را پاک کنید یا کلمهٔ کوتاه‌تری جستجو نمایید.</p><a class="btn btn-red" href="shop.html">همهٔ محصولات</a></div>`),
         'order-success': P('سفارش موفق', 'سفارش', 'سفارش شما ثبت شد', 'جزئیات و شمارهٔ پیگیری سفارش',
           panel('تأیید سفارش', `<svg class="ok-mark" viewBox="0 0 52 52" aria-hidden="true"><circle pathLength="1" cx="26" cy="26" r="23"/><path pathLength="1" d="m15.5 27 7 7L37 19.5"/></svg><p>شمارهٔ سفارش: <b id="osCode" dir="ltr" style="color:var(--red)"></b></p>
-          <p>مبلغ پرداختی: <b id="osTotal"></b></p>
+          <p>مبلغ سفارش (نمایشی): <b id="osTotal"></b></p>
           <div class="timeline"><div class="timeline-item done"><span class="timeline-dot"></span><div><strong>ثبت سفارش</strong><small>سفارش با موفقیت در حساب شما ذخیره شد</small></div></div>
-          <div class="timeline-item"><span class="timeline-dot"></span><div><strong>آماده‌سازی</strong><small>پس از بررسی پرداخت، بسته‌بندی آغاز می‌شود</small></div></div></div>
+          <div class="timeline-item"><span class="timeline-dot"></span><div><strong>آماده‌سازی</strong><small>در فروشگاه واقعی، پس از تأیید پرداخت بسته‌بندی آغاز می‌شود</small></div></div></div>
           <div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.2rem"><a class="btn btn-red" href="order-details.html">جزئیات سفارش</a>
           <a class="btn btn-outline" href="order-tracking.html">پیگیری سفارش</a></div>`)),
         'order-failed': P('پرداخت ناموفق', 'سفارش', 'پرداخت تکمیل نشد', 'هیچ مبلغی از حساب شما کسر نشده است',
@@ -1916,7 +2030,7 @@
           ].map(([a, b, c]) => `<div class="info-panel"><span class="eyebrow">روش ارسال</span><h3 class="display">${a}</h3><p>${b}</p><strong style="color:var(--red)">${c}</strong></div>`).join('')}</div>`),
         'gift-card': P('کارت هدیه', 'کارت هدیه', 'هدیه‌ای به اندازهٔ سلیقهٔ عزیزان شما', 'کارت هدیهٔ دیجیتال لادینو با مبالغ دلخواه',
           `<div class="dynamic-layout"><div class="info-panel"><h2 class="display">طراحی کارت هدیه</h2>
-          <form data-simple-form data-success="کارت هدیهٔ شما آمادهٔ ارسال شد ✦"><div class="field"><label>مبلغ کارت</label><select name="amount"><option>۵۰۰٬۰۰۰ تومان</option><option>۱٬۰۰۰٬۰۰۰ تومان</option><option>۲٬۰۰۰٬۰۰۰ تومان</option></select></div>
+          <form data-simple-form data-success="کارت هدیهٔ نمایشی شما در مرورگر ساخته شد ✦"><div class="field"><label>مبلغ کارت</label><select name="amount"><option>۵۰۰٬۰۰۰ تومان</option><option>۱٬۰۰۰٬۰۰۰ تومان</option><option>۲٬۰۰۰٬۰۰۰ تومان</option></select></div>
           <div class="field"><label>نام گیرنده</label><input name="to" required placeholder="نام عزیز شما"></div>
           <div class="field"><label>پیام هدیه</label><textarea name="msg" placeholder="یک پیام کوتاه بنویسید…"></textarea></div>
           <button class="btn btn-red" type="submit">ایجاد کارت هدیه</button></form></div>
@@ -1974,7 +2088,7 @@
         'outfit-ideas': P('ایده‌های ست لباس', 'مجله', 'ست‌های آمادهٔ لادینو', 'ترکیب‌هایی که بدون فکر کردن، خوش‌پوش‌تان می‌کنند', gridOf(PRODUCTS.filter(p => p.cat === 'set'))),
         'fashion-trends': P('ترندهای مد', 'مجله', 'ترندهای فصل ۱۴۰۴', 'رنگ‌های گرم، دنیم کلاسیک و فرم‌های آزاد', gridOf(PRODUCTS.filter(p => ['hot', 'new'].includes(p.badge)))),
         'lookbook': P('گالری استایل', 'مجله', 'لوک‌بوک لادینو', 'نگاهی به استایل‌های واقعی با پوشاک لادینو',
-          `<div class="look-grid">${PRODUCTS.slice(0, 9).map(p => `<a class="look-card" href="product.html?id=${p.id}"><img src="${p.img2}" alt="${p.name}" loading="lazy"><span>${p.name}</span></a>`).join('')}</div>`),
+          `<div class="look-grid">${PRODUCTS.slice(0, 9).map(p => `<a class="look-card" href="product.html?id=${p.id}"><img src="${p.img2}" alt="${esc(p.name)}" loading="lazy"><span>${esc(p.name)}</span></a>`).join('')}</div>`),
         'reviews': P('نظرات مشتریان', 'نظرات', 'آنچه مشتریان می‌گویند', 'تجربهٔ واقعی خریداران لادینو',
           `<div class="article-grid">${PRODUCTS.slice(0, 6).map((p, i) => `<div class="info-panel"><div class="p-rate">${starsHTML(p.rate)}<b>${p.rate.toLocaleString('fa-IR')}</b></div><p style="margin-top:.6rem">«${['کیفیت پارچه عالی و سایزبندی دقیق بود، خیلی راضیم.', 'ارسال خیلی سریع و بسته‌بندی مرتب بود.', 'دوخت تمیز و رنگ دقیقاً مثل عکس‌ها.', 'انتخاب خوبی برای استایل روزمره بود.', 'پشتیبانی در انتخاب سایز خیلی کمکم کرد.', 'ارزش خرید بالایی نسبت به قیمت دارد.'][i]}»</p><small style="color:var(--muted)">خرید تأییدشده · ${p.name}</small></div>`).join('')}</div>
           <div style="margin-top:1.2rem"><a class="btn btn-red" href="write-review.html">ثبت نظر خودتان</a></div>`),
@@ -2054,10 +2168,10 @@
               out.innerHTML = `<div class="note-box">${code ? `سفارشی با شمارهٔ <b dir="ltr">${esc(code)}</b> در این مرورگر پیدا نشد.` : 'شمارهٔ سفارش را وارد کنید.'} شماره‌ها در <a href="order-history.html">تاریخچهٔ سفارش‌ها</a> است.</div>`;
               return;
             }
-            const paid = !o.status.includes('انتظار');
+            const paid = o.paid === true || o.status.includes('پرداخت تأیید شد'); /* عبارت قدیمی فقط از نسخهٔ قبل از نمایشی‌سازی می‌آید */
             const steps = [
               ['check', 'ثبت سفارش', o.date, true],
-              ['card', 'تأیید پرداخت', paid ? 'انجام شد' : 'در انتظار تأیید واریز کارت‌به‌کارت', paid],
+              ['card', 'تأیید پرداخت', paid ? 'انجام شد' : 'مبلغی دریافت نشده است (قالب نمایشی)', paid],
               ['box', 'آماده‌سازی و بسته‌بندی', paid ? 'در حال انجام' : 'پس از تأیید پرداخت', false],
               ['truck', 'ارسال', 'هنوز ارسال نشده', false],
               ['home', 'تحویل به شما', 'پس از ارسال', false]
@@ -2097,19 +2211,20 @@
         if (key === 'order-history') {
           const orders = getOrders();
           $('#orderHistoryDynamic').innerHTML = orders.length ? `<div class="cart-list">${orders.map(o => `<div class="cart-item" style="grid-template-columns:1fr auto"><div>
-            <h3>سفارش ${o.code}</h3><div class="ci-variant"><span>${o.date}</span><span>${faNum(o.count)} کالا</span><span><b>${faPrice(o.total)}</b> تومان</span></div>
-            <small style="color:var(--green);font-weight:700">${o.status}</small></div>
+            <h3>سفارش ${esc(o.code)}</h3><div class="ci-variant"><span>${esc(o.date)}</span><span>${faNum(o.count)} کالا</span><span><b>${faPrice(o.total)}</b> تومان</span></div>
+            <small style="color:var(--green);font-weight:700">${esc(o.status)}</small></div>
             <a class="btn btn-outline btn-sm" href="order-details.html?code=${encodeURIComponent(o.code)}">جزئیات</a></div>`).join('')}</div>`
             : `<div class="empty"><h3>هنوز سفارشی ثبت نشده</h3><a class="btn btn-red" href="shop.html">شروع خرید</a></div>`;
         }
         if (key === 'order-details') {
           const orders = getOrders();
           const o = orders.find(x => x.code === qs('code')) || orders[0];
-          $('#orderDetailDynamic').innerHTML = o ? panel(o.code, `<div class="account-info-grid">
-            <div class="account-info-item"><small>تاریخ</small><strong>${o.date}</strong></div>
+          $('#orderDetailDynamic').innerHTML = o ? panel(esc(o.code), `<div class="account-info-grid">
+            <div class="account-info-item"><small>تاریخ</small><strong>${esc(o.date)}</strong></div>
             <div class="account-info-item"><small>تعداد کالا</small><strong>${faNum(o.count)}</strong></div>
-            <div class="account-info-item"><small>مبلغ نهایی</small><strong>${faPrice(o.total)} تومان</strong></div>
-            <div class="account-info-item"><small>وضعیت</small><strong style="color:var(--green)">${o.status}</strong></div></div>
+            <div class="account-info-item"><small>مبلغ سفارش نمایشی</small><strong>${faPrice(o.total)} تومان</strong></div>
+            <div class="account-info-item"><small>وضعیت</small><strong style="color:var(--green)">${esc(o.status)}</strong></div></div>
+            ${o.items.length ? `<div style="display:grid;gap:.5rem;margin-top:1rem">${o.items.map(it => `<div class="sum-row"><span>${esc(it.name)} (${esc(it.size)} · ${esc(it.color)} · ${faNum(it.qty)} عدد)</span><b>${faPrice(it.price * it.qty)} تومان</b></div>`).join('')}</div>` : ''}
             <div style="margin-top:1rem;display:flex;gap:.6rem;flex-wrap:wrap"><a class="btn btn-red btn-sm" href="order-tracking.html">پیگیری</a><a class="btn btn-outline btn-sm" href="returns.html">درخواست بازگشت</a></div>`)
             : `<div class="empty"><h3>سفارشی برای نمایش وجود ندارد</h3><a class="btn btn-red" href="shop.html">بازگشت به فروشگاه</a></div>`;
         }
@@ -2139,7 +2254,7 @@
             ['راهنما', 'رنگ قرمز را چگونه ست کنیم؟', 'از تاکیدهای ظریف تا استایل‌های جسورانه.', 'style-guide.html', PX(7818313, 800, 500)],
             ['استایل', 'ایده‌های ست برای روزهای سرد', 'لایه‌بندی هوشمندانه با پالتو و هودی.', 'outfit-ideas.html', PX(19169281, 800, 500)],
             ['لوک‌بوک', 'نگاهی به کالکشن پاییزه', 'تصاویر و جزئیات از استایل‌های واقعی مشتریان.', 'lookbook.html', PX(36151147, 800, 500)],
-            ['راهنما', 'انتخاب سایز درست برای پالتو', 'چرا یک سایز بالاتر گاهی بهتر است؟', 'size-recommendation.html', PX(17014069, 800, 500)]
+            ['راهنما', 'انتخاب سایز درست برای پالتو', 'چرا یک سایز بالاتر گاهی بهتر است؟', 'size-recommendation.html', PX(14016818, 800, 500)]
           ];
           $('#blogGrid').innerHTML = articles.map(([cat, t, d, href, img]) => `<a class="article-card" href="${href}"><img src="${img}" alt="${t}" loading="lazy"><div class="article-body"><small>${cat}</small><h3>${t}</h3><p>${d}</p></div></a>`).join('');
         }
@@ -2153,7 +2268,10 @@
           if (u) { $('#epName').value = u.name; $('#epPhone').value = u.phone || ''; }
           $('#edit-profile, form[data-simple-form]')?.addEventListener('submit', () => {
             const name = $('#epName').value.trim(), phone = $('#epPhone').value.trim();
-            if (u && name.length >= 2 && phone.length >= 2) {
+            if (u && name.length >= 2 && /^09\d{9}$/.test(phone.replace(/\D/g, ''))) {
+              const users = readUsers();
+              const rec = users.find(x => x.email === u.email);
+              if (rec) { rec.name = name; rec.phone = phone; writeUsers(users); }
               setUser({ ...u, name, phone });
               $('#epName').defaultValue = name;
               $('#epPhone').defaultValue = phone;
@@ -2200,6 +2318,15 @@
      جزئیات رابط — آیکون‌ها، فوتر و فرم‌ها
      ========================================================= */
   (function polish() {
+    /* اتصال پیام خطای هر فیلد به ورودی آن برای دسترس‌پذیری */
+    $$('.field').forEach((field, idx) => {
+      const input = $('input, select, textarea', field);
+      const err = $('.field-error', field);
+      if (!input || !err) return;
+      if (!err.id) err.id = 'ferr-' + idx;
+      input.setAttribute('aria-describedby', err.id);
+      if (!input.getAttribute('aria-invalid')) input.setAttribute('aria-invalid', 'false');
+    });
     $$('[data-icon]').forEach(el => { el.innerHTML = svg(el.dataset.icon); });
 
     /* آیکون کنار لینک‌های ناوبری کناری */

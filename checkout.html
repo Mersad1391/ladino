@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#e5173f">
-  <meta name="description" content="تسویه و پرداخت سفارش در فروشگاه لادینو؛ وارد کردن آدرس تحویل و اطلاعات پرداخت.">
+  <meta name="description" content="تسویه نمایشی سفارش در قالب لادینو؛ پرداخت واقعی انجام نمی‌شود و هیچ اطلاعات کارتی دریافت یا ذخیره نمی‌گردد.">
   <title>تسویه و پرداخت | لادینو</title>
   <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,6 +12,18 @@
   <link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Vazirmatn:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/fonts.css">
   <link rel="stylesheet" href="style.css">
+  <link rel="canonical" href="https://ladino.shop/checkout.html">
+  <meta name="robots" content="noindex,follow">
+  <meta property="og:title" content="تسویه و پرداخت | لادینو">
+  <meta property="og:description" content="تسویه نمایشی سفارش در قالب لادینو؛ پرداخت واقعی انجام نمی‌شود و هیچ اطلاعات کارتی دریافت یا ذخیره نمی‌گردد.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fa_IR">
+  <meta property="og:site_name" content="لادینو">
+  <meta property="og:url" content="https://ladino.shop/checkout.html">
+  <meta property="og:image" content="https://ladino.shop/assets/logo.svg">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="تسویه و پرداخت | لادینو">
+  <meta name="twitter:description" content="تسویه نمایشی سفارش در قالب لادینو؛ پرداخت واقعی انجام نمی‌شود و هیچ اطلاعات کارتی دریافت یا ذخیره نمی‌گردد.">
 </head>
 <body data-page="checkout">
 
@@ -19,7 +31,7 @@
     <div class="container">
       <nav class="breadcrumb" aria-label="مسیر صفحه"><a href="index.html">خانه</a><span class="sep">/</span><a href="cart.html">سبد خرید</a><span class="sep">/</span><span>تسویه و پرداخت</span></nav>
       <h1 class="page-title display">تسویه و پرداخت</h1>
-      <p class="page-sub">آخرین گام تا رسیدن سفارش به دست شما</p>
+      <p class="page-sub">ثبت نمایشی سفارش — پرداخت واقعی در این قالب انجام نمی‌شود</p>
     </div>
   </div>
 
@@ -34,7 +46,7 @@
     <div class="cart-layout" id="checkoutWrap" style="display:none">
       <form class="form-card" id="checkoutForm" novalidate>
         <h2 class="display">اطلاعات تحویل و پرداخت</h2>
-        <p>فیلدها را با دقت پر کنید؛ سفارش بلافاصله در حساب شما ثبت می‌شود.</p>
+        <p>فیلدها را پر کنید؛ سفارش نمایشی فقط در مرورگر شما ذخیره می‌شود. هیچ پرداخت یا تراکنشی انجام نمی‌گردد و شماره کارت دریافت نمی‌شود.</p>
         <div class="form-row">
           <div class="field"><label for="coName">نام و نام خانوادگی گیرنده</label><input id="coName" name="name" type="text" placeholder="نام کامل" required><span class="field-error"></span></div>
           <div class="field"><label for="coPhone">شمارهٔ موبایل</label><input id="coPhone" name="phone" type="tel" placeholder="۰۹۱۲۳۴۵۶۷۸۹" dir="ltr" required><span class="field-error"></span></div>
@@ -46,40 +58,31 @@
           <label class="pay-method selected" data-method-card="gateway">
             <input type="radio" name="method" value="gateway" checked>
             <span class="pay-radio"></span>
-            <span><strong>درگاه پرداخت بانکی</strong><small>پرداخت آنلاین امن با کارت عضو شتاب</small></span>
-            <span class="pay-badge">پیشفرض</span>
+            <span><strong>پرداخت آنلاین (درگاه بانکی در نسخه واقعی)</strong><small>در این قالب نمایشی غیرفعال است؛ هیچ تراکنشی انجام نمی‌شود</small></span>
+            <span class="pay-badge">نمایشی</span>
           </label>
           <label class="pay-method" data-method-card="bank">
             <input type="radio" name="method" value="bank">
             <span class="pay-radio"></span>
-            <span><strong>کارت به کارت</strong><small>واریز به حساب لادینو و تأیید دستی</small></span>
+            <span><strong>کارت به کارت (نمایشی)</strong><small>در فروشگاه واقعی: واریز به حساب فروشگاه و تأیید دستی</small></span>
           </label>
         </div>
 
         <div id="payGatewayBox" class="pay-box">
-          <div class="note-box" style="margin-top:0"><strong>درگاه امن لادینو:</strong> اطلاعات کارت شما مستقیماً از طریق درگاه بانکی پردازش می‌شود.</div>
-          <div class="field">
-            <label for="coCard">شمارهٔ کارت (۱۶ رقم)</label>
-            <input id="coCard" name="card" type="text" inputmode="numeric" maxlength="19" placeholder="۶۰۳۷ ۹۹۹۹ ۹۹۹۹ ۹۹۹۹" dir="ltr">
-            <span class="field-error"></span>
-          </div>
-          <div class="form-row">
-            <div class="field"><label for="coExp">تاریخ انقضا</label><input id="coExp" name="exp" type="text" placeholder="MM/YY" dir="ltr"></div>
-            <div class="field"><label for="coCvv">CVV</label><input id="coCvv" name="cvv" type="password" inputmode="numeric" maxlength="4" placeholder="•••" dir="ltr"></div>
-          </div>
+          <div class="note-box" style="margin-top:0"><strong>حالت نمایشی:</strong> این قالب استاتیک به هیچ درگاهی متصل نیست. شماره کارت، تاریخ انقضا و CVV دریافت یا ذخیره نمی‌شود؛ برای اتصال درگاه واقعی، بک‌اند و تنظیمات ارائه‌دهنده پرداخت لازم است.</div>
         </div>
 
         <div id="payBankBox" class="pay-box" style="display:none">
           <div class="bank-box">
-            <p>مبلغ دقیق سفارش را به شمارهٔ کارت زیر واریز کنید و سپس دکمهٔ ثبت سفارش را بزنید؛ کارشناس لادینو پس از تأیید واریزی، ارسال را آغاز می‌کند.</p>
+            <p>حالت نمایشی: در فروشگاه واقعی مبلغ دقیق سفارش را به شماره کارت زیر واریز می‌کنید و پس از تأیید واریز، ارسال آغاز می‌شود. در این قالب هیچ مبلغی جابه‌جا نمی‌گردد.</p>
             <div class="bank-line"><span>نام صاحب حساب</span><strong>فروشگاه آنلاین لادینو</strong></div>
-            <div class="bank-line"><span>شمارهٔ کارت</span><strong dir="ltr">6037 9999 8888 1234</strong></div>
-            <div class="bank-line"><span>مبلغ قابل واریز</span><strong id="bankAmount" style="color:var(--red)"></strong></div>
+            <div class="bank-line"><span>شمارهٔ کارت نمایشی</span><strong dir="ltr">6037-****-****-1234</strong></div>
+            <div class="bank-line"><span>مبلغ سفارش (نمایشی)</span><strong id="bankAmount" style="color:var(--red)"></strong></div>
             <button class="btn btn-outline btn-sm" id="copyBankCard" type="button">کپی شمارهٔ کارت</button>
           </div>
         </div>
 
-        <button class="btn btn-red btn-lg btn-block" type="submit">تأیید و ثبت سفارش</button>
+        <button class="btn btn-red btn-lg btn-block" type="submit">ثبت سفارش نمایشی</button>
       </form>
 
       <aside class="cart-summary" aria-label="خلاصهٔ پرداخت">
@@ -91,18 +94,18 @@
           <span>کد تخفیف (<b id="coCouponCode" dir="ltr"></b>)</span><span id="coCoupon"></span>
         </div>
         <div class="sum-row"><span>هزینهٔ ارسال</span><span id="coShip"></span></div>
-        <div class="sum-total"><span>مبلغ قابل پرداخت</span><b id="coTotal"></b></div>
-        <div class="ship-note"><span data-icon="shield"></span> پرداخت امن و ثبت سفارش در حساب کاربری</div>
+        <div class="sum-total"><span>مبلغ سفارش (نمایشی)</span><b id="coTotal"></b></div>
+        <div class="ship-note"><span data-icon="shield"></span> قالب نمایشی؛ سفارش فقط در همین مرورگر ذخیره می‌شود و پرداختی انجام نمی‌گردد</div>
         <a class="btn btn-outline btn-block btn-sm" href="cart.html">بازگشت به سبد خرید</a>
       </aside>
     </div>
 
     <div class="info-panel" id="checkoutDone" style="display:none;max-width:640px;margin-inline:auto;text-align:center">
       <svg class="ok-mark" viewBox="0 0 52 52" aria-hidden="true"><circle pathLength="1" cx="26" cy="26" r="23"/><path pathLength="1" d="m15.5 27 7 7L37 19.5"/></svg>
-      <span class="eyebrow" style="justify-content:center">ثبت موفق</span>
-      <h2 class="display">سفارش شما با موفقیت ثبت شد</h2>
+      <span class="eyebrow" style="justify-content:center">ثبت سفارش نمایشی</span>
+      <h2 class="display">سفارش نمایشی شما ثبت شد</h2>
       <p>شمارهٔ سفارش: <strong id="doneCode" dir="ltr" style="color:var(--red)"></strong></p>
-      <p>اکنون می‌توانید وضعیت مرسوله را پیگیری کنید یا به خرید ادامه دهید.</p>
+      <p>این یک سفارش آزمایشی در مرورگر شماست؛ پرداخت واقعی انجام نشده است. می‌توانید وضعیت آن را پیگیری کنید یا به خرید ادامه دهید.</p>
       <div style="display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap;margin-top:1.2rem">
         <a class="btn btn-red" id="doneTrack" href="order-tracking.html">پیگیری سفارش</a>
         <a class="btn btn-outline" href="shop.html">ادامهٔ خرید</a>
