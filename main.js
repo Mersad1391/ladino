@@ -326,8 +326,10 @@
   const qs = (key) => new URLSearchParams(location.search).get(key);
 
   /* جستجو با «ی» و «ک» عربی و با یا بدون نیم‌فاصله هم نتیجه می‌دهد */
-  const norm = (s) => String(s).replace(/ي/g, 'ی').replace(/ك/g, 'ک').replace(/ة/g, 'ه').replace(/ى/g, 'ی').replace(/[ً-ٰٟ]/g, '').replace(/\u200c/g, '').replace(/\s+/g, ' ').trim();
-  const matchesQuery = (p, q) => norm(`${p.name} ${p.brand || ''} ${CATS[p.cat]}`).includes(norm(q));
+  const norm = (s) => String(s).toLowerCase().replace(/ي/g, 'ی').replace(/ك/g, 'ک').replace(/ة/g, 'ه').replace(/ى/g, 'ی').replace(/[ً-ٰٟ]/g, '').replace(/[۰-۹]/g, d => d.charCodeAt(0) - 1776).replace(/[٠-٩]/g, d => d.charCodeAt(0) - 1632).replace(/\u200c/g, '').replace(/\s+/g, ' ').trim();
+  const matchesQuery = (p, q) => norm([p.name, p.brand || '', CATS[p.cat] || '',
+    (typeof COLLECTIONS !== 'undefined' && (COLLECTIONS.find(c => c.id === p.collection) || {}).name) || '',
+    ...(p.colors || []).map(c => c[0]), ...(p.sizes || [])].join(' ')).includes(norm(q));
 
   /* صفحه‌کلید فارسی رقم فارسی می‌فرستد؛ پیش از اعتبارسنجی به رقم لاتین تبدیل می‌شود */
   const toLatinDigits = (s) => s.replace(/[۰-۹]/g, d => d.charCodeAt(0) - 1776).replace(/[٠-٩]/g, d => d.charCodeAt(0) - 1632);
@@ -584,8 +586,8 @@
   });
   function addToCart(id, qty = 1, size = null, color = null) {
     const product = findProduct(id);
-    if (!product) { toast('این محصول یافت نشد'); return; }
-    if (product.stock === 0) { toast('این محصول فعلاً ناموجود است'); return; }
+    if (!product) { toast('این محصول یافت نشد'); return false; }
+    if (product.stock === 0) { toast('این محصول فعلاً ناموجود است'); return false; }
     qty = parseInt(qty, 10);
     if (!Number.isFinite(qty) || qty < 1) qty = 1;
     qty = Math.min(MAX_QTY, qty);
@@ -595,11 +597,12 @@
     const items = getCart();
     const found = items.find(i => i.id === id && i.size === size && i.color === color);
     if (found) {
-      if (found.qty >= MAX_QTY) { toast('حداکثر تعداد مجاز برای این کالا رسیده است'); return; }
+      if (found.qty >= MAX_QTY) { toast('حداکثر تعداد مجاز برای این کالا رسیده است'); return false; }
       found.qty = Math.min(MAX_QTY, found.qty + qty);
     } else items.push({ id, qty, size, color });
     saveCart(items);
     toast('به سبد خرید اضافه شد');
+    return true;
   }
   function updateCartBadge(pop) {
     setBadge('.cart-count', getCart().reduce((s, i) => s + i.qty, 0), pop);
@@ -685,12 +688,25 @@
   const drawer = $('#drawer');
   const drawerBackdrop = $('#drawerBackdrop');
   const menuToggle = $('#menuToggle');
+  function focusSafe(el) {
+    if (!el) return;
+    try { el.focus({ preventScroll: true }); } catch (e) { try { el.focus(); } catch (_) {} }
+  }
+  let drawerOpener = null;
   function toggleDrawer(open) {
     if (!drawer) return;
+    const wasOpen = drawer.classList.contains('open');
     drawer.classList.toggle('open', open);
     if (drawerBackdrop) drawerBackdrop.classList.toggle('show', open);
     document.body.style.overflow = open ? 'hidden' : '';
     if (menuToggle) menuToggle.setAttribute('aria-expanded', String(open));
+    if (open && !wasOpen) {
+      drawerOpener = document.activeElement;
+      focusSafe($('[data-drawer-close]', drawer));
+    } else if (!open && wasOpen && drawerOpener) {
+      focusSafe(drawerOpener);
+      drawerOpener = null;
+    }
   }
   if (menuToggle) menuToggle.addEventListener('click', () => toggleDrawer(!drawer.classList.contains('open')));
   if (drawerBackdrop) drawerBackdrop.addEventListener('click', () => toggleDrawer(false));
@@ -920,10 +936,21 @@
      صفحهٔ محصول
      ========================================================= */
   if (PAGE === 'product') {
-    const p = byId(qs('id'));
-    let size = p.sizes[0];
-    let color = p.colors[0][0];
+    const rawId = qs('id');
+    const p = rawId ? findProduct(rawId) : PRODUCTS[0];
+    let size = p ? p.sizes[0] : '';
+    let color = p ? p.colors[0][0] : '';
     let qty = 1;
+    if (!p) {
+      document.title = 'محصول یافت نشد | لادینو';
+      const tEl = $('#pdTitle'); if (tEl) tEl.textContent = 'این محصول یافت نشد';
+      const pnEl = $('#priceNow'); if (pnEl) pnEl.textContent = '—';
+      const giEl = $('#galleryImg'); if (giEl) { giEl.removeAttribute('src'); giEl.alt = ''; }
+      const crumbEl = $('#pdCrumbName'); if (crumbEl) crumbEl.textContent = 'یافت نشد';
+      ['#pdAdd', '#pdBuy'].forEach(sel => { const b = $(sel); if (b) b.disabled = true; });
+      const addEl = $('#pdAdd'); if (addEl) addEl.textContent = 'فعلاً ناموجود است';
+      renderCards($('#relatedGrid'), [...PRODUCTS].sort((a, b) => b.votes - a.votes), { limit: 4 });
+    } else {
 
     /* گالری */
     const mainImg = $('#galleryImg');
@@ -932,11 +959,11 @@
     if (mainImg && thumbsWrap) {
       mainImg.src = p.img; mainImg.alt = p.name;
       thumbsWrap.innerHTML = [...new Set([p.img, p.img2])].map((src, i) =>
-        `<button class="thumb ${i === 0 ? 'active' : ''}" type="button" data-src="${src}" aria-label="نمای ${i === 0 ? 'اول' : 'دوم'}"><img src="${src}" alt=""></button>`
+        `<button class="thumb ${i === 0 ? 'active' : ''}" type="button" data-src="${src}" aria-pressed="${i === 0}" aria-label="نمای ${i === 0 ? 'اول' : 'دوم'}"><img src="${src}" alt=""></button>`
       ).join('');
       $$('.thumb', thumbsWrap).forEach(t => t.addEventListener('click', () => {
-        $$('.thumb', thumbsWrap).forEach(x => x.classList.remove('active'));
-        t.classList.add('active');
+        $$('.thumb', thumbsWrap).forEach(x => { x.classList.remove('active'); x.setAttribute('aria-pressed', 'false'); });
+        t.classList.add('active'); t.setAttribute('aria-pressed', 'true');
         mainImg.src = t.dataset.src;
       }));
       if (galleryBox) {
@@ -945,6 +972,12 @@
           mainImg.style.transformOrigin = `${((e.clientX - r.left) / r.width) * 100}% ${((e.clientY - r.top) / r.height) * 100}%`;
         });
         galleryBox.addEventListener('click', () => galleryBox.classList.toggle('zoom'));
+        galleryBox.setAttribute('role', 'button');
+        galleryBox.setAttribute('tabindex', '0');
+        galleryBox.setAttribute('aria-label', 'بزرگ‌نمایی تصویر محصول');
+        galleryBox.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); galleryBox.classList.toggle('zoom'); }
+        });
       }
     }
 
@@ -975,11 +1008,11 @@
     const swWrap = $('#swatches');
     if (swWrap) {
       swWrap.innerHTML = p.colors.map(([name, hex], i) =>
-        `<button class="dot ${i === 0 ? 'active' : ''}" type="button" data-color="${name}" title="${name}" aria-label="رنگ ${name}" style="background:${hex}"></button>`
+        `<button class="dot ${i === 0 ? 'active' : ''}" type="button" data-color="${name}" title="${name}" aria-label="رنگ ${name}" aria-pressed="${i === 0}" style="background:${hex}"></button>`
       ).join('');
       $$('.dot', swWrap).forEach(d => d.addEventListener('click', () => {
-        $$('.dot', swWrap).forEach(x => x.classList.remove('active'));
-        d.classList.add('active');
+        $$('.dot', swWrap).forEach(x => { x.classList.remove('active'); x.setAttribute('aria-pressed', 'false'); });
+        d.classList.add('active'); d.setAttribute('aria-pressed', 'true');
         color = d.dataset.color;
         $('#colorName').textContent = color;
       }));
@@ -987,18 +1020,18 @@
     const sizeWrap = $('#sizes');
     if (sizeWrap) {
       sizeWrap.innerHTML = p.sizes.map((s, i) =>
-        `<button class="size-btn ${i === 0 ? 'active' : ''}" type="button" data-size="${s}">${s}</button>`
+        `<button class="size-btn ${i === 0 ? 'active' : ''}" type="button" data-size="${s}" aria-pressed="${i === 0}">${s}</button>`
       ).join('');
       $$('.size-btn', sizeWrap).forEach(b => b.addEventListener('click', () => {
-        $$('.size-btn', sizeWrap).forEach(x => x.classList.remove('active'));
-        b.classList.add('active');
+        $$('.size-btn', sizeWrap).forEach(x => { x.classList.remove('active'); x.setAttribute('aria-pressed', 'false'); });
+        b.classList.add('active'); b.setAttribute('aria-pressed', 'true');
         size = b.dataset.size;
         $('#sizeName').textContent = size;
       }));
     }
 
     /* تعداد */
-    const qtyVal = $('#qtyVal');
+    const qtyVal = $('#qtyVal'); if (qtyVal) qtyVal.setAttribute('aria-live', 'polite');
     const setQty = (n) => { qty = Math.min(9, Math.max(1, n)); if (qtyVal) qtyVal.textContent = faNum(qty); };
     const qPlus = $('#qtyPlus'), qMinus = $('#qtyMinus');
     if (qPlus) qPlus.addEventListener('click', () => setQty(qty + 1));
@@ -1009,13 +1042,14 @@
     const addBtn = $('#pdAdd');
     if (addBtn) addBtn.addEventListener('click', () => addToCart(p.id, qty, size, color));
     const buyBtn = $('#pdBuy');
-    if (buyBtn) buyBtn.addEventListener('click', () => { addToCart(p.id, qty, size, color); location.href = 'cart.html'; });
+    if (buyBtn) buyBtn.addEventListener('click', () => { if (addToCart(p.id, qty, size, color)) location.href = 'cart.html'; });
 
     /* تب‌ها */
+    $$('.tab-btn').forEach(b => b.setAttribute('aria-selected', String(b.classList.contains('active'))));
     $$('.tab-btn').forEach(btn => btn.addEventListener('click', () => {
-      $$('.tab-btn').forEach(b => b.classList.remove('active'));
+      $$('.tab-btn').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected', 'false'); });
       $$('.tab-panel').forEach(pn => pn.classList.remove('active'));
-      btn.classList.add('active');
+      btn.classList.add('active'); btn.setAttribute('aria-selected', 'true');
       const panel = $(btn.dataset.tab);
       if (panel) panel.classList.add('active');
     }));
@@ -1052,6 +1086,7 @@
     const crumbName = $('#pdCrumbName');
     if (crumbName) crumbName.textContent = p.name;
     document.title = `${p.name} | فروشگاه لادینو`;
+    }
   }
 
   /* =========================================================
@@ -1233,7 +1268,7 @@
       };
       $$('input, textarea, select', form).forEach(el => {
         el.addEventListener('blur', check);
-        el.addEventListener('input', () => { if (el.closest('.field').classList.contains('invalid')) check(); });
+        el.addEventListener('input', () => { const f = el.closest('.field'); if (f && f.classList.contains('invalid')) check(); });
       });
       form.addEventListener('submit', (e) => {
         e.preventDefault();
@@ -1258,8 +1293,9 @@
       const check = (name) => {
         const input = form.elements[name]; if (!input) return true;
         const err = rules[name](input.value);
-        input.closest('.field').classList.toggle('invalid', !!err);
-        $('.field-error', input.closest('.field')).textContent = err;
+        const fld = input.closest('.field'); if (!fld) return !err;
+        fld.classList.toggle('invalid', !!err);
+        const fe = $('.field-error', fld); if (fe) fe.textContent = err;
         return !err;
       };
       Object.keys(rules).forEach(n => {
@@ -1296,8 +1332,9 @@
       const pass = form.elements.password.value;
       const field = (name, msg, bad) => {
         const el = form.elements[name].closest('.field');
+        if (!el) return false;
         el.classList.toggle('invalid', bad);
-        $('.field-error', el).textContent = bad ? msg : '';
+        const fe = $('.field-error', el); if (fe) fe.textContent = bad ? msg : '';
         return !bad;
       };
       const okEmail = field('email', 'ایمیل معتبر وارد کنید', !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email));
@@ -1315,7 +1352,8 @@
       }
       setUser({ name: user.name, email: user.email, phone: user.phone || '' });
       toast(`خوش آمدید، ${user.name} ✦`);
-      location.href = qs('next') || 'account.html';
+      const nxt = qs('next') || '';
+      location.href = /^[\w-]+\.html([?#].*)?$/.test(nxt) ? nxt : 'account.html';
     });
   }
 
@@ -1331,8 +1369,9 @@
       const agree = form.elements.agree.checked;
       const setErr = (n, msg, bad) => {
         const el = form.elements[n].closest('.field');
+        if (!el) return false;
         el.classList.toggle('invalid', bad);
-        $('.field-error', el).textContent = bad ? msg : '';
+        const fe = $('.field-error', el); if (fe) fe.textContent = bad ? msg : '';
         return !bad;
       };
       let ok = true;
@@ -1457,8 +1496,9 @@
         const method = form.elements.method.value;
         const bad = (n, msg, cond) => {
           const el = form.elements[n].closest('.field');
+          if (!el) return false;
           el.classList.toggle('invalid', cond);
-          $('.field-error', el).textContent = cond ? msg : '';
+          const fe = $('.field-error', el); if (fe) fe.textContent = cond ? msg : '';
           return !cond;
         };
         let ok = true;
@@ -1474,7 +1514,7 @@
           demo: true, paid: false, method,
           status: method === 'bank' ? 'سفارش نمایشی ثبت شد · در انتظار تأیید فرضی کارت‌به‌کارت' : 'سفارش نمایشی ثبت شد · پرداخت آنلاین انجام نشده است',
           items: items.map(i => { const pr = byId(i.id); return { id: pr.id, name: pr.name, size: i.size, color: i.color, qty: i.qty, price: pr.price }; }) });
-        safeSet(ORDERS_KEY, orders);
+        if (!safeSet(ORDERS_KEY, orders)) { toast('ثبت سفارش در مرورگر ممکن نشد؛ فضای ذخیره‌سازی را بررسی کنید'); return; }
         saveCart([]);
         clearCoupon();
         $('#checkoutDone').style.display = 'block';
@@ -1530,7 +1570,7 @@
       const next = [id, ...(Array.isArray(list) ? list : []).filter(x => x !== id)].slice(0, 8);
       setJSON(RECENT_KEY, next);
     };
-    if (PAGE === 'product') trackRecent(qs('id') || PRODUCTS[0].id);
+    if (PAGE === 'product' && findProduct(qs('id'))) trackRecent(qs('id'));
 
     /* ---------- تزریق اجزای مشترک جدید به هدر/فوتر ---------- */
     function injectShellExtras() {
@@ -1607,6 +1647,7 @@
           if (b) location.href = b.dataset.go;
         });
         input.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') { dd.classList.remove('show'); return; }
           if (e.key === 'Enter' && input.value.trim()) location.href = 'search.html?q=' + encodeURIComponent(input.value.trim());
         });
         document.addEventListener('click', (e) => { if (!box.contains(e.target)) dd.classList.remove('show'); });
@@ -1628,18 +1669,23 @@
         bd.className = 'drawer-backdrop';
         bd.id = 'miniCartBackdrop';
         document.body.appendChild(bd);
+        let miniOpener = null;
         const openMini = () => {
           renderMiniCart();
+          miniOpener = document.activeElement;
           drawer.classList.add('open');
           drawer.style.transform = 'none';
           bd.classList.add('show');
           document.body.style.overflow = 'hidden';
+          focusSafe($('#miniCartClose', drawer));
         };
         const closeMini = () => {
+          const wasOpen = drawer.classList.contains('open');
           drawer.classList.remove('open');
           drawer.style.transform = 'translateX(-105%)';
           bd.classList.remove('show');
           document.body.style.overflow = '';
+          if (wasOpen) { focusSafe(miniOpener); miniOpener = null; }
         };
         if (!['cart', 'checkout'].includes(PAGE)) $$('.header-actions a[href="cart.html"]').forEach(a => a.addEventListener('click', (e) => { e.preventDefault(); openMini(); }));
         $('#miniCartClose', drawer).addEventListener('click', closeMini);
@@ -1666,12 +1712,27 @@
         mBtn.innerHTML = ps('search');
         const headerActions = $('.header-actions');
         if (headerActions) headerActions.prepend(mBtn);
-        mBtn.addEventListener('click', () => { ms.classList.add('open'); setTimeout(() => $('#msInput', ms).focus(), 50); });
-        $('#msClose', ms).addEventListener('click', () => ms.classList.remove('open'));
+        const msDefaultBody = $('#msBody', ms).innerHTML;
+        const openMs = () => {
+          $('#msInput', ms).value = '';
+          $('#msBody', ms).innerHTML = msDefaultBody;
+          ms.classList.add('open');
+          document.body.style.overflow = 'hidden';
+          setTimeout(() => focusSafe($('#msInput', ms)), 50);
+        };
+        const closeMs = () => {
+          if (!ms.classList.contains('open')) return;
+          ms.classList.remove('open');
+          document.body.style.overflow = '';
+          focusSafe(mBtn);
+        };
+        mBtn.addEventListener('click', openMs);
+        $('#msClose', ms).addEventListener('click', closeMs);
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMs(); });
         $('#msInput', ms).addEventListener('input', () => {
           const q = $('#msInput', ms).value.trim();
           const body = $('#msBody', ms);
-          if (q.length < 2) return;
+          if (q.length < 2) { body.innerHTML = msDefaultBody; return; }
           body.innerHTML = PRODUCTS.filter(p => matchesQuery(p, q)).slice(0, 6)
             .map(p => `<button class="ss-item" type="button" data-go="product.html?id=${p.id}"><img src="${p.img}" alt=""><span>${esc(p.name)}</span><b>${faPrice(p.price)}</b></button>`).join('') +
             `<button class="ss-item" type="button" data-go="search.html?q=${encodeURIComponent(q)}"><span>همهٔ نتایج</span>${ps('arrow')}</button>`;
@@ -1715,22 +1776,28 @@
         document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeProModals(); });
       }
     }
+    let lastModalFocus = null;
     function closeProModals() {
+      const wasOpen = $$('#proModals .modal.is-open').length > 0;
       $$('#proModals .modal').forEach(m => { m.classList.remove('is-open'); m.setAttribute('aria-hidden', 'true'); });
       document.body.style.overflow = '';
+      if (wasOpen) { focusSafe(lastModalFocus); lastModalFocus = null; }
     }
     function openDialog(title, text, onOk) {
+      lastModalFocus = document.activeElement;
       $('#dlgTitle').textContent = title;
       $('#dlgText').textContent = text;
       const modal = $('#confirmModal');
       modal.classList.add('is-open'); modal.setAttribute('aria-hidden', 'false');
       document.body.style.overflow = 'hidden';
+      focusSafe($('.dialog-close', modal));
       const ok = $('#dlgOk');
       const fresh = ok.cloneNode(true);
       ok.replaceWith(fresh);
       fresh.addEventListener('click', () => { closeProModals(); onOk(); });
     }
     function openQuickView(id) {
+      lastModalFocus = document.activeElement;
       const p = byId(id);
       $('#qvImg').src = p.img; $('#qvImg').alt = p.name;
       const off = discountOf(p);
@@ -1748,11 +1815,12 @@
           <button class="btn btn-red" type="button" id="qvAdd">افزودن به سبد</button>
           <a class="btn btn-outline" href="product.html?id=${p.id}">مشاهدهٔ جزئیات کامل</a>
         </div>`;
-      $('#qvAdd').addEventListener('click', () => { addToCart(p.id, 1, p.sizes[0], p.colors[0][0]); closeProModals(); });
+      $('#qvAdd').addEventListener('click', () => { if (addToCart(p.id, 1, p.sizes[0], p.colors[0][0])) closeProModals(); });
       if (p.stock === 0) { $('#qvAdd').disabled = true; $('#qvAdd').textContent = 'فعلاً ناموجود'; }
       const modal = $('#qvModal');
       modal.classList.add('is-open'); modal.setAttribute('aria-hidden', 'false');
       document.body.style.overflow = 'hidden';
+      focusSafe($('.qv-close', modal));
     }
     function renderMiniCart() {
       const items = getCart();
@@ -1886,6 +1954,8 @@
           if ($('#saleCheck') && $('#saleCheck').checked) items.push(['sale', 'فقط تخفیف‌دار', () => { $('#saleCheck').checked = false; $('#saleCheck').dispatchEvent(new Event('change')); }]);
           $$('[data-brand-check]:checked').forEach(c => items.push(['brand', 'برند ' + c.value, () => { c.checked = false; c.dispatchEvent(new Event('change')); }]));
           if ($('#stockCheck') && $('#stockCheck').checked) items.push(['stock', 'فقط موجود', () => { $('#stockCheck').checked = false; $('#stockCheck').dispatchEvent(new Event('change')); }]);
+          const prEl = $('#priceRange');
+          if (prEl && Number(prEl.value) < Number(prEl.max || 6000000)) items.push(['price', 'تا ' + faPrice(prEl.value) + ' تومان', () => { prEl.value = prEl.max || 6000000; prEl.dispatchEvent(new Event('input', { bubbles: true })); }]);
           $$('.shop-sidebar .chip.active').forEach(c => items.push(['size', 'سایز ' + c.dataset.size, () => c.click()]));
           const dot = $('.shop-sidebar .dot.active');
           if (dot) items.push(['color', 'رنگ ' + dot.dataset.color, () => dot.click()]);
@@ -1923,11 +1993,12 @@
         $('#mbPrice').textContent = $('#priceNow').textContent;
         $('#mbAdd').addEventListener('click', () => addBtn.click());
       }
-      if (byId(qs('id')).stock === 0) {
+      const pdMissing = !!qs('id') && !findProduct(qs('id'));
+      if (pdMissing || byId(qs('id')).stock === 0) {
         const stockEl = $('.stock');
-        if (stockEl) { stockEl.classList.add('is-out'); stockEl.textContent = 'ناموجود'; }
+        if (stockEl) { stockEl.classList.add('is-out'); stockEl.textContent = pdMissing ? 'یافت نشد' : 'ناموجود'; }
         [addBtn, $('#pdBuy'), $('#mbAdd')].forEach(b => { if (b) b.disabled = true; });
-        if (addBtn) addBtn.textContent = 'فعلاً ناموجود است';
+        if (addBtn) addBtn.textContent = pdMissing ? 'این محصول یافت نشد' : 'فعلاً ناموجود است';
       }
       const share = document.createElement('button');
       share.className = 'btn btn-outline btn-sm';
@@ -1937,7 +2008,7 @@
       const pdActions = $('.pd-actions');
       if (pdActions) pdActions.after(share);
       /* محصولات مشاهده‌شدهٔ اخیر */
-      const recent = getJSON(RECENT_KEY, []).filter(id => id !== (qs('id') || PRODUCTS[0].id)).slice(0, 4);
+      const recent = (Array.isArray(getJSON(RECENT_KEY, [])) ? getJSON(RECENT_KEY, []) : []).filter(id => findProduct(id) && id !== qs('id')).slice(0, 4);
       if (recent.length) {
         const sec = document.createElement('section');
         sec.className = 'section';
@@ -2017,7 +2088,7 @@
         'order-tracking': P('پیگیری سفارش', 'سفارش‌ها', 'پیگیری لحظه‌ای سفارش', 'وضعیت مرسوله را با کد سفارش ببینید',
           `<div class="dynamic-layout"><aside class="info-nav"><h3>سفارش‌ها</h3><a href="order-tracking.html" class="active">پیگیری</a><a href="order-history.html">تاریخچه</a><a href="order-details.html">جزئیات</a><a href="shipping.html">ارسال</a></aside>
           <div class="info-panel"><h2 class="display">استعلام وضعیت</h2>
-          <form id="otForm" novalidate><div class="field"><label for="otCode">شمارهٔ سفارش</label><input id="otCode" name="code" placeholder="LDN-123456" dir="ltr" autocomplete="off"></div>
+          <form id="otForm" novalidate><div class="field"><label for="otCode">شمارهٔ سفارش</label><input id="otCode" name="code" placeholder="LDN-123456" dir="ltr" autocomplete="off"><span class="field-error"></span></div>
           <button class="btn btn-red" type="submit">استعلام</button></form>
           <div id="otResult" aria-live="polite"></div></div></div>`),
         'order-history': P('تاریخچه سفارش‌ها', 'سفارش‌ها', 'همهٔ سفارش‌های من', 'مروری بر خریدهای ثبت‌شده در این مرورگر', `<div id="orderHistoryDynamic"></div>`),
@@ -2030,9 +2101,9 @@
           ].map(([a, b, c]) => `<div class="info-panel"><span class="eyebrow">روش ارسال</span><h3 class="display">${a}</h3><p>${b}</p><strong style="color:var(--red)">${c}</strong></div>`).join('')}</div>`),
         'gift-card': P('کارت هدیه', 'کارت هدیه', 'هدیه‌ای به اندازهٔ سلیقهٔ عزیزان شما', 'کارت هدیهٔ دیجیتال لادینو با مبالغ دلخواه',
           `<div class="dynamic-layout"><div class="info-panel"><h2 class="display">طراحی کارت هدیه</h2>
-          <form data-simple-form data-success="کارت هدیهٔ نمایشی شما در مرورگر ساخته شد ✦"><div class="field"><label>مبلغ کارت</label><select name="amount"><option>۵۰۰٬۰۰۰ تومان</option><option>۱٬۰۰۰٬۰۰۰ تومان</option><option>۲٬۰۰۰٬۰۰۰ تومان</option></select></div>
-          <div class="field"><label>نام گیرنده</label><input name="to" required placeholder="نام عزیز شما"></div>
-          <div class="field"><label>پیام هدیه</label><textarea name="msg" placeholder="یک پیام کوتاه بنویسید…"></textarea></div>
+          <form data-simple-form data-success="کارت هدیهٔ نمایشی شما در مرورگر ساخته شد ✦"><div class="field"><label for="gcAmount">مبلغ کارت</label><select id="gcAmount" name="amount"><option>۵۰۰٬۰۰۰ تومان</option><option>۱٬۰۰۰٬۰۰۰ تومان</option><option>۲٬۰۰۰٬۰۰۰ تومان</option></select><span class="field-error"></span></div>
+          <div class="field"><label for="gcTo">نام گیرنده</label><input id="gcTo" name="to" required placeholder="نام عزیز شما"><span class="field-error"></span></div>
+          <div class="field"><label for="gcMsg">پیام هدیه</label><textarea id="gcMsg" name="msg" placeholder="یک پیام کوتاه بنویسید…"></textarea><span class="field-error"></span></div>
           <button class="btn btn-red" type="submit">ایجاد کارت هدیه</button></form></div>
           <div class="page-banner" style="margin:0"><h2>لادینو</h2><p>کارت هدیه‌ای که هر سلیقه‌ای را پوشش می‌دهد</p></div></div>`),
         'coupon': P('کدهای تخفیف', 'کد تخفیف', 'کدهای تخفیف فعال', 'آن‌ها را در سبد خرید وارد کنید',
@@ -2100,8 +2171,8 @@
           ], 'ارسال نظر')}</div>`),
         'size-recommendation': P('راهنمای انتخاب سایز', 'خدمات', 'سایز مناسب شما کدام است؟', 'با وارد کردن قد و وزن، پیشنهادی سریع بگیرید',
           `<div style="max-width:560px"><form class="form-card" id="sizeRecForm"><h2 class="display">پیشنهاد سایز</h2>
-          <div class="form-row"><div class="field"><label for="srHeight">قد (سانتی‌متر)</label><input id="srHeight" type="text" inputmode="numeric" value="172"></div>
-          <div class="field"><label for="srWeight">وزن (کیلوگرم)</label><input id="srWeight" type="text" inputmode="numeric" value="68"></div></div>
+          <div class="form-row"><div class="field"><label for="srHeight">قد (سانتی‌متر)</label><input id="srHeight" type="text" inputmode="numeric" value="172"><span class="field-error"></span></div>
+          <div class="field"><label for="srWeight">وزن (کیلوگرم)</label><input id="srWeight" type="text" inputmode="numeric" value="68"><span class="field-error"></span></div></div>
           <button class="btn btn-red" type="submit">پیشنهاد سایز</button></form>
           <div class="info-panel" id="sizeRecOut" style="margin-top:1rem;display:none"></div></div>`),
         'store-locator': P('شعب فروشگاه', 'درباره ما', 'شعب حضوری لادینو', 'از نزدیک جنس و دوخت را لمس کنید',
@@ -2292,8 +2363,11 @@
         if (key === 'size-recommendation') {
           $('#sizeRecForm')?.addEventListener('submit', (e) => {
             e.preventDefault();
-            const h = +$('#srHeight').value, w = +$('#srWeight').value;
-            if (!(h >= 120 && h <= 230 && w >= 30 && w <= 200)) { toast('قد و وزن را درست وارد کنید'); return; }
+            const h = +toLatinDigits($('#srHeight').value).replace(/\D/g, ''), w = +toLatinDigits($('#srWeight').value).replace(/\D/g, '');
+            const setSrErr = (el, bad) => { const f = el.closest('.field'); if (!f) return; f.classList.toggle('invalid', bad); const fe = $('.field-error', f); if (fe) fe.textContent = bad ? 'عدد معتبر وارد کنید' : ''; el.setAttribute('aria-invalid', String(bad)); };
+            const badH = !(h >= 120 && h <= 230), badW = !(w >= 30 && w <= 200);
+            setSrErr($('#srHeight'), badH); setSrErr($('#srWeight'), badW);
+            if (badH || badW) { toast('قد و وزن را درست وارد کنید'); return; }
             const bmi = w / Math.pow(h / 100, 2);
             const size = bmi < 19 ? 'S' : bmi < 23 ? 'M' : bmi < 27 ? 'L' : bmi < 31 ? 'XL' : 'XXL';
             const out = $('#sizeRecOut');
@@ -2370,7 +2444,7 @@
     /* ستون‌های فوتر در موبایل باز و بسته می‌شوند */
     document.addEventListener('click', (e) => {
       const head = e.target.closest('.ft-head');
-      if (!head) return;
+      if (!head || !window.matchMedia('(max-width: 860px)').matches) return;
       head.setAttribute('aria-expanded', String(head.parentElement.classList.toggle('open')));
     });
   })();
@@ -2383,8 +2457,16 @@
     /* نوارهای روان: محتوا آن‌قدر تکرار می‌شود که در نمایشگرهای پهن جای خالی نماند */
     $$('.topbar-track, .brands-track').forEach(track => {
       const unit = track.innerHTML;
-      for (let n = 0; n < 4 && track.scrollWidth < window.innerWidth * 2; n++) track.insertAdjacentHTML('beforeend', unit);
-      Array.from(track.children).slice(1).forEach(c => c.setAttribute('aria-hidden', 'true'));
+      const kidsPerUnit = track.children.length || 2;
+      let copies = 1;
+      if (track.scrollWidth > 0) {
+        while (copies < 12 && track.scrollWidth < window.innerWidth * 2) { track.insertAdjacentHTML('beforeend', unit); copies++; }
+        if (copies % 2 === 1) { track.insertAdjacentHTML('beforeend', unit); copies++; }
+        /* انیمیشن ۵۰٪ مسیر را می‌پیماید؛ با تعداد زوجِ کپی‌ها حلقه بی‌درز می‌ماند و سرعت ثابت می‌ماند */
+        const baseDur = track.classList.contains('topbar-track') ? 32 : 26;
+        track.style.animationDuration = (baseDur * copies / 2) + 's';
+      }
+      Array.from(track.children).forEach((c, i) => { if (i >= kidsPerUnit) c.setAttribute('aria-hidden', 'true'); });
     });
     if (calmMotion || !document.body.animate) return;
 

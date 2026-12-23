@@ -1048,7 +1048,7 @@ html.no-intro .rail-hero { --intro: .1s; }
 }
 .rail-track {
   position: relative; display: flex; gap: clamp(.8rem, 2.2vw, 2rem); z-index: 2;
-  padding: 14px max(1.25rem, calc((100vw - var(--max)) / 2)) 44px;
+  padding: 14px max(1.25rem, calc((100% - var(--max)) / 2)) 44px;
   overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scrollbar-width: none;
   cursor: grab; user-select: none; -webkit-user-select: none;
 }
@@ -1478,7 +1478,8 @@ img, video, svg { max-width: 100%; }
   .container { width: min(100% - 1.75rem, var(--max)); }
   /* جلوگیری از زوم خودکار iOS هنگام فوکوس ورودی‌ها */
   .field input, .field select, .field textarea,
-  .search-box input, .mobile-search-bar input, .shop-search-input { font-size: 16px; }
+  .search-box input, .mobile-search-bar input, .shop-search-input,
+  .coupon-row input, .newsletter-form input, .sort-select { font-size: 16px; }
   .size-table { font-size: .78rem; }
   .size-table th, .size-table td { padding: .55rem .5rem; }
   .spec-table td { padding: .6rem .6rem; }
@@ -1542,7 +1543,7 @@ img, video, svg { max-width: 100%; }
   body[data-page] .site-header .header-actions #mobileSearchBtn::after { content: 'جستجو در لادینو…'; }
   body[data-page] .site-header .header-actions #mobileSearchBtn svg { width: 20px; height: 20px; color: var(--red); flex: none; }
   body[data-page] .site-header .header-actions #mobileSearchBtn:active { border-color: var(--red); background: #fff; }
-  .site-header .drawer .search-box { display: block; }
+  .drawer .search-box { display: block; }
 }
 @media (max-width: 480px) {
   .site-header .header-main { gap: .4rem; }
@@ -1558,4 +1559,19 @@ img, video, svg { max-width: 100%; }
   .site-header #menuToggle,
   body[data-page] .site-header .header-actions > .hbtn { width: 40px; height: 40px; }
   body[data-page] .site-header .header-actions #mobileSearchBtn { height: 40px; }
+}
+
+/* =========================================================
+   بازبینی: تداخل نوار خرید موبایل با نوار مقایسه،
+   فاصلهٔ لنگرها از هدر چسبان دو ردیفهٔ موبایل
+   ========================================================= */
+@media (max-width: 860px) {
+  html { scroll-padding-top: 124px; }
+  /* نوار مقایسه بالای نوار خرید ثابت می‌نشیند؛ خودِ نوار خرید بالا نمی‌پرد */
+  body.has-compare .mobile-buy-bar { inset-block-end: 0; }
+  body[data-page="product"] .compare-bar { inset-block-end: calc(66px + env(safe-area-inset-bottom)); }
+  body.has-compare .to-top { inset-block-end: calc(150px + env(safe-area-inset-bottom)); }
+}
+@media (max-width: 860px) and (max-height: 500px) and (orientation: landscape) {
+  html { scroll-padding-top: 104px; }
 }
