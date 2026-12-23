@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- دامنهٔ نمایشی ladino.shop را پس از انتشار با دامنهٔ واقعی فروشگاه خود جایگزین کنید. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://ladino.shop/about.html</loc><lastmod>2026-12-23</lastmod><priority>0.6</priority></url>
+  <url><loc>https://ladino.shop/best-sellers.html</loc><lastmod>2026-12-23</lastmod><priority>0.6</priority></url>
+  <url><loc>https://ladino.shop/blog-category.html</loc><lastmod>2026-12-23</lastmod><priority>0.6</priority></url>
+  <url><loc>https://ladino.shop/blog-details.html</loc><lastmod>2026-12-23</lastmod><priority>0.6</priority></url>
+  <url><loc>https://ladino.shop/blog.html</loc><lastmod>2026-12-23</lastmod><priority>0.6</priority></url>
+  <url><loc>https://ladino.shop/brand-details.html</loc><lastmod>2026-12-23</lastmod><priority>0.6</priority></url>
+  <url><loc>https://ladino.shop/brands.html</loc><lastmod>2026-12-23</lastmod><priority>0.6</priority></url>
+  <url><loc>https://ladino.shop/category.html</loc><lastmod>2026-12-23</lastmod><priority>0.6</priority></url>
+  <url><loc>https://ladino.shop/collection-details.html</loc><lastmod>2026-12-23</lastmod><priority>0.6</priority></url>
+  <url><loc>https://ladino.shop/collections.html</loc><lastmod>2026-12-23</lastmod><priority>0.6</priority></url>
+  <url><loc>https://ladino.shop/contact.html</loc><lastmod>2026-12-23</lastmod><priority>0.6</priority></url>
+  <url><loc>https://ladino.shop/coupon.html</loc><lastmod>2026-12-23</lastmod><priority>0.6</priority></url>
+  <url><loc>https://ladino.shop/faq.html</loc><lastmod>2026-12-23</lastmod><priority>0.6</priority></url>
+  <url><loc>https://ladino.shop/fashion-trends.html</loc><lastmod>2026-12-23</lastmod><priority>0.6</priority></url>
+  <url><loc>https://ladino.shop/gift-card.html</loc><lastmod>2026-12-23</lastmod><priority>0.6</priority></url>
+  <url><loc>https://ladino.shop/</loc><lastmod>2026-12-23</lastmod><priority>1.0</priority></url>
+  <url><loc>https://ladino.shop/lookbook.html</loc><lastmod>2026-12-23</lastmod><priority>0.6</priority></url>
+  <url><loc>https://ladino.shop/new-arrivals.html</loc><lastmod>2026-12-23</lastmod><priority>0.6</priority></url>
+  <url><loc>https://ladino.shop/newsletter.html</loc><lastmod>2026-12-23</lastmod><priority>0.6</priority></url>
+  <url><loc>https://ladino.shop/outfit-ideas.html</loc><lastmod>2026-12-23</lastmod><priority>0.6</priority></url>
+  <url><loc>https://ladino.shop/privacy.html</loc><lastmod>2026-12-23</lastmod><priority>0.6</priority></url>
+  <url><loc>https://ladino.shop/product.html</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
+  <url><loc>https://ladino.shop/returns.html</loc><lastmod>2026-12-23</lastmod><priority>0.6</priority></url>
+  <url><loc>https://ladino.shop/reviews.html</loc><lastmod>2026-12-23</lastmod><priority>0.6</priority></url>
+  <url><loc>https://ladino.shop/sale.html</loc><lastmod>2026-12-23</lastmod><priority>0.6</priority></url>
+  <url><loc>https://ladino.shop/shipping-methods.html</loc><lastmod>2026-12-23</lastmod><priority>0.6</priority></url>
+  <url><loc>https://ladino.shop/shipping.html</loc><lastmod>2026-12-23</lastmod><priority>0.6</priority></url>
+  <url><loc>https://ladino.shop/shop.html</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
+  <url><loc>https://ladino.shop/sitemap.html</loc><lastmod>2026-12-23</lastmod><priority>0.6</priority></url>
+  <url><loc>https://ladino.shop/size-guide.html</loc><lastmod>2026-12-23</lastmod><priority>0.6</priority></url>
+  <url><loc>https://ladino.shop/size-recommendation.html</loc><lastmod>2026-12-23</lastmod><priority>0.6</priority></url>
+  <url><loc>https://ladino.shop/special-offers.html</loc><lastmod>2026-12-23</lastmod><priority>0.6</priority></url>
+  <url><loc>https://ladino.shop/store-locator.html</loc><lastmod>2026-12-23</lastmod><priority>0.6</priority></url>
+  <url><loc>https://ladino.shop/style-guide.html</loc><lastmod>2026-12-23</lastmod><priority>0.6</priority></url>
+  <url><loc>https://ladino.shop/support-ticket.html</loc><lastmod>2026-12-23</lastmod><priority>0.6</priority></url>
+  <url><loc>https://ladino.shop/support.html</loc><lastmod>2026-12-23</lastmod><priority>0.6</priority></url>
+  <url><loc>https://ladino.shop/terms.html</loc><lastmod>2026-12-23</lastmod><priority>0.6</priority></url>
+  <url><loc>https://ladino.shop/warranty.html</loc><lastmod>2026-12-23</lastmod><priority>0.6</priority></url>
+  <url><loc>https://ladino.shop/write-review.html</loc><lastmod>2026-12-23</lastmod><priority>0.6</priority></url>
+</urlset>

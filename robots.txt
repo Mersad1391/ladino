@@ -1,0 +1,18 @@
+User-agent: *
+Allow: /
+Disallow: /cart.html
+Disallow: /checkout.html
+Disallow: /login.html
+Disallow: /register.html
+Disallow: /account.html
+Disallow: /profile.html
+Disallow: /edit-profile.html
+Disallow: /addresses.html
+Disallow: /add-address.html
+Disallow: /wishlist.html
+Disallow: /compare.html
+Disallow: /order-*.html
+Disallow: /search.html
+Disallow: /track.html
+# دامنهٔ نمایشی پروژه است؛ پس از انتشار روی دامنهٔ خودتان این خط را با ادرس واقعی جایگزین کنید.
+Sitemap: https://ladino.shop/sitemap.xml
