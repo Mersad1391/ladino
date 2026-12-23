@@ -2530,11 +2530,19 @@
     const RAIL = ['p18', 'p15', 'p24', 'p11', 'p17', 'p10', 'p22', 'p1', 'p23', 'p16', 'p19'];
     track.innerHTML = RAIL.map(byId).filter(p => p.stock > 0).map(p => {
       const short = (p.name.match(/«(.+?)»/) || [])[1] || p.name;
-      return `<a class="rail-item" href="${link(p)}" draggable="false" aria-label="${p.name}، ${faPrice(p.price)} تومان">
+      return `<a class="rail-item" href="${link(p)}" draggable="false" aria-label="${esc(p.name)}، ${faPrice(p.price)} تومان">
         <span class="rail-swing">
-          <svg class="rail-hanger" viewBox="0 0 130 78" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M54 22a11 11 0 1 1 17 9c-4 3-6 5-6 10v5"/><path d="M65 46 14 66a5 5 0 0 0 2 9.6h98a5 5 0 0 0 2-9.6Z"/></svg>
-          <span class="rail-photo"><img src="${p.img.replace('w=700&h=720', 'w=420&h=560')}" alt="" draggable="false"></span>
-          <span class="rail-tag"><b>${short}</b><i>${faPrice(p.price)} <small>تومان</small></i></span>
+          <svg class="rail-rig" viewBox="0 0 200 54" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M95 27 22 50M105 27 178 50" stroke="#9a8468" stroke-width="3"/>
+            <circle cx="100" cy="18" r="11" stroke="#3f3a45" stroke-width="5"/>
+            <circle cx="100" cy="28" r="4" fill="#9a8468"/>
+            <!-- گیره‌های دو سر پوستر -->
+            <rect x="13" y="42" width="15" height="17" rx="3.5" fill="#23252b"/>
+            <path d="M20.5 42v-6M17 39.5h7" stroke="#c9c3cf" stroke-width="2.5"/>
+            <rect x="172" y="42" width="15" height="17" rx="3.5" fill="#23252b"/>
+            <path d="M179.5 42v-6M176 39.5h7" stroke="#c9c3cf" stroke-width="2.5"/>
+          </svg>
+          <span class="rail-poster"><img src="${p.img.replace('w=700&h=720', 'w=420&h=560')}" alt="" draggable="false"><span class="rail-caption">${esc(short)}</span><span class="rail-tag"><b>${esc(short)}</b><i>${faPrice(p.price)} <small>تومان</small></i></span></span>
         </span>
       </a>`;
     }).join('');
