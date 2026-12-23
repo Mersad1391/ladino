@@ -2556,13 +2556,19 @@
       track.prepend(railBar);
     }
     const sizeRailBar = () => {
-      if (!railBar) return;
-      const railItems = $$('.rail-item', track);
-      if (!railItems.length || !railItems[0].offsetWidth) return;
-      const minLeft = Math.min(...railItems.map(el => el.offsetLeft));
-      const maxRight = Math.max(...railItems.map(el => el.offsetLeft + el.offsetWidth));
-      railBar.style.left = Math.max(0, minLeft - 24) + 'px';
-      railBar.style.width = (maxRight - minLeft + 48) + 'px';
+      if (!railBar || !track.querySelector('.rail-item')) return;
+      /* در کانتینر RTL، offsetLeft از سمت راست سنجیده می‌شود و جای میله را جابه‌جا می‌کند؛
+         پس طول میله مستقیم از scrollWidth خوانده می‌شود و برای اندازه‌گیری، خودِ میله موقتاً پنهان می‌شود تا روی عدد اثر نگذارد */
+      const prevDisplay = railBar.style.display;
+      railBar.style.display = 'none';
+      const scrollW = track.scrollWidth;
+      const cs = getComputedStyle(track);
+      const padL = parseFloat(cs.paddingLeft) || 0;
+      const padR = parseFloat(cs.paddingRight) || 0;
+      railBar.style.display = prevDisplay;
+      if (!scrollW) return;
+      railBar.style.left = Math.max(0, padL - 24) + 'px';
+      railBar.style.width = Math.max(0, scrollW - padL - padR + 48) + 'px';
     };
     sizeRailBar();
     window.addEventListener('resize', sizeRailBar);
